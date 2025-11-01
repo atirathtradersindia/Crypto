@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Legal Support | London Investment Markets Limited</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a3a8f;
+            --secondary: #00a3e0;
+            --accent: #ff6b00;
+            --dark: #121a36;
+            --light: #f5f7fa;
+            --gray: #6c757d;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            width: 100%;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: clamp(20px, 5vw, 24px);
+            color: var(--primary);
+            margin-left: 10px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 15px;
+            font-size: clamp(12px, 3vw, 14px);
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: clamp(12px, 3vw, 14px);
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-register {
+            background: var(--primary);
+            border: 1px solid var(--primary);
+            color: white;
+        }
+
+        .btn-login:hover {
+            background: rgba(26, 58, 143, 0.1);
+        }
+
+        .btn-register:hover {
+            background: #152b6e;
+        }
+
+        nav {
+            background-color: var(--primary);
+            width: 100%;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 15px;
+            display: block;
+            transition: background 0.3s;
+            font-size: clamp(12px, 3vw, 14px);
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .dropdown {
+            position: absolute;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            min-width: 180px;
+            display: none;
+            z-index: 10;
+        }
+
+        .dropdown a {
+            color: var(--dark);
+            padding: 10px 15px;
+        }
+
+        .nav-links li:hover .dropdown {
+            display: block;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Legal Section Styles - UPDATED */
+        .legal-section {
+            padding: 40px 0; /* Reduced from 80px to 40px */
+            background: white;
+            width: 100%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px; /* Reduced from 50px to 30px */
+        }
+
+        .section-title h1 {
+            font-size: clamp(28px, 6vw, 42px);
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: clamp(14px, 3.5vw, 18px);
+        }
+
+        .legal-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .legal-content {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 30px; /* Reduced from 40px to 30px */
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .legal-section h2 {
+            font-size: clamp(22px, 4vw, 28px);
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        .legal-section h3 {
+            font-size: clamp(18px, 3.5vw, 22px);
+            color: var(--dark);
+            margin: 25px 0 15px 0; /* Reduced top margin from 30px to 25px */
+        }
+
+        .legal-section p {
+            color: var(--dark);
+            font-size: clamp(14px, 3vw, 16px);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .legal-section ul {
+            margin: 15px 0 20px 25px; /* Reduced bottom margin from 25px to 20px */
+        }
+
+        .legal-section li {
+            color: var(--dark);
+            font-size: clamp(14px, 3vw, 16px);
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .highlight-box {
+            background: rgba(26, 58, 143, 0.05);
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            margin: 20px 0; /* Reduced from 25px to 20px */
+            border-radius: 0 8px 8px 0;
+        }
+
+        .contact-legal {
+            background: var(--primary);
+            color: white;
+            padding: 25px; /* Reduced from 30px to 25px */
+            border-radius: 8px;
+            margin-top: 30px; /* Reduced from 40px to 30px */
+            text-align: center;
+        }
+
+        .contact-legal h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .contact-legal p {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0 20px; /* Reduced top padding from 50px to 40px */
+            width: 100%;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .footer-col h3 {
+            font-size: clamp(16px, 3.5vw, 18px);
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: clamp(12px, 3vw, 14px);
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            font-size: clamp(12px, 3vw, 13px);
+            width: 100%;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .header-top {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 10px 0;
+            }
+            .contact-info {
+                margin: 10px 0;
+                justify-content: center;
+                width: 100%;
+            }
+            .auth-buttons {
+                justify-content: center;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--primary);
+                width: 100%;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                width: 100%;
+            }
+
+            .nav-links a {
+                padding: 15px;
+                text-align: center;
+            }
+
+            .dropdown {
+                position: static;
+                box-shadow: none;
+                background: rgba(255, 255, 255, 0.1);
+                width: 100%;
+            }
+
+            .mobile-menu {
+                display: block;
+                position: absolute;
+                right: 15px;
+                top: 20px;
+            }
+
+            .legal-section {
+                padding: 30px 0; /* Reduced from 60px to 30px */
+            }
+
+            .legal-content {
+                padding: 20px; /* Reduced from 25px to 20px */
+            }
+
+            .contact-legal {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+            .logo h1 {
+                font-size: clamp(18px, 4.5vw, 20px);
+            }
+            .btn {
+                padding: 6px 12px;
+                font-size: clamp(11px, 3vw, 12px);
+            }
+            .legal-content {
+                padding: 15px; /* Reduced from 20px to 15px */
+            }
+            .highlight-box {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <i class="fas fa-landmark fa-2x" style="color: var(--primary);"></i>
+                    <h1>London <span>Investment</span> Markets</h1>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+44 20 7123 4567</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>support@limarketsltd.com</span>
+                    </div>
+                </div>
+                <div class="auth-buttons">
+                    <a href="login.html"><button class="btn btn-login">Login</button></a>
+                    <a href="register.html"><button class="btn btn-register">Open Account</button></a>
+                </div>
+            </div>
+        </div>
+        <nav>
+            <div class="container">
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">About</a>
+                        <div class="dropdown">
+                            <a href="overview.html">Overview</a>
+                            <a href="team.html">Our Team</a>
+                            <a href="global.html">Global Presence</a>
+                        </div>
+                    </li>
+                    <li><a href="#">Partners</a>
+                        <div class="dropdown">
+                            <a href="localpartner.html">Local Partners</a>
+                            <a href="globalpartner.html">Global Partners</a>
+                            <a href="partner.html">Become a Partner</a>
+                        </div>
+                    </li>
+                    <li><a href="#">Trading</a>
+                        <div class="dropdown">
+                            <a href="forex.html">Forex</a>
+                            <a href="cryptocurrency.html">Cryptocurrency</a>
+                            <a href="#">Commodities</a>
+                            <a href="#">Shares</a>
+                        </div>
+                    </li>
+                    <li><a href="#">Platforms</a>
+                        <div class="dropdown">
+                            <a href="webtrader.html">Web Trader</a>
+                            <a href="#">Mobile App</a>
+                        </div>
+                    </li>
+                    <li><a href="#">Education</a>
+                        <div class="dropdown">
+                            <a href="courses.html">Trading Courses</a>
+                            <a href="webinar.html">Webinars</a>
+                            <a href="market.html">Market Analysis</a>
+                        </div>
+                    </li>
+                    <li><a href="#">Support</a>
+                        <div class="dropdown">
+                            <a href="faq.html">FAQ's</a>
+                            <a href="legal_support.html">Legal Support</a>
+                        </div>
+                    </li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Legal Support Section -->
+    <section class="legal-section">
+        <div class="container">
+            <div class="section-title">
+                <h1>Legal Support</h1>
+                <p>Terms of Service, Privacy Policy, and Legal Information</p>
+            </div>
+            <div class="legal-container">
+                <div class="legal-content">
+                    <h2>Terms of Service</h2>
+                    <p>
+                        By accessing the London Investment Markets trading platform, you agree to the Terms of Service of LIM. The firm operates on an execution-only basis and any information we provide is for informational purposes only and does not constitute financial advice. Trading CFDs, forex, and derivatives involves significant risk of loss.
+                    </p>
+
+                    <h3>Account Agreement</h3>
+                    <p>
+                        When you open an account with London Investment Markets Limited, you enter into a legally binding agreement that governs your use of our trading platform and services. This agreement includes:
+                    </p>
+                    <ul>
+                        <li>Your acceptance of market risk and potential losses</li>
+                        <li>Agreement to our fee structure and commission rates</li>
+                        <li>Acceptance of our order execution policies</li>
+                        <li>Compliance with anti-money laundering regulations</li>
+                    </ul>
+
+                    <h3>Risk Disclosure</h3>
+                    <div class="highlight-box">
+                        <p><strong>Important:</strong> Trading Contracts for Difference (CFDs) carries a high level of risk and may not be suitable for all investors. The high degree of leverage can work against you as well as for you. Before deciding to trade CFDs, you should carefully consider your investment objectives, level of experience, and risk appetite.</p>
+                    </div>
+
+                    <h2>Privacy Policy</h2>
+                    <p>
+                        Your privacy is paramount. This policy explains how London Investment Markets collects, uses, and protects your personal data. We only collect data necessary for account management and improving AI model performance. We do not sell your data. All data transmission is secured using industry-standard AES-256 encryption.
+                    </p>
+
+                    <h3>Data Collection</h3>
+                    <p>
+                        We collect the following types of information:
+                    </p>
+                    <ul>
+                        <li><strong>Personal Information:</strong> Name, address, contact details, identification documents</li>
+                        <li><strong>Financial Information:</strong> Bank details, trading history, investment experience</li>
+                        <li><strong>Technical Information:</strong> IP address, device information, browsing behavior</li>
+                        <li><strong>Trading Data:</strong> Transaction history, positions, market analysis preferences</li>
+                    </ul>
+
+                    <h3>Data Protection</h3>
+                    <p>
+                        We implement robust security measures to protect your personal information:
+                    </p>
+                    <ul>
+                        <li>Advanced encryption technologies for data transmission</li>
+                        <li>Secure servers with multi-layer protection</li>
+                        <li>Regular security audits and vulnerability assessments</li>
+                        <li>Strict access controls and authentication protocols</li>
+                    </ul>
+
+                    <h3>Your Rights</h3>
+                    <p>
+                        Under data protection laws, you have rights including:
+                    </p>
+                    <ul>
+                        <li>Right to access your personal data</li>
+                        <li>Right to rectification of inaccurate data</li>
+                        <li>Right to erasure of your data</li>
+                        <li>Right to restrict processing of your data</li>
+                        <li>Right to data portability</li>
+                    </ul>
+
+                    <div class="contact-legal">
+                        <h3>Legal Department Contact</h3>
+                        <p><i class="fas fa-envelope"></i> legal@limarketsltd.com</p>
+                        <p><i class="fas fa-phone"></i> +44 20 7123 4567 (Ext. 2)</p>
+                        <p><i class="fas fa-clock"></i> Mon-Fri: 9:00 AM - 6:00 PM GMT</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>London Investment Markets</h3>
+                    <p>Your trusted partner in CFD trading. Regulated and committed to providing the best trading experience.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Trading</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Forex Trading</a></li>
+                        <li><a href="#">Indices Trading</a></li>
+                        <li><a href="#">Commodities</a></li>
+                        <li><a href="#">Shares CFD</a></li>
+                        <li><a href="#">Cryptocurrencies</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Platforms</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Web Trader</a></li>
+                        <li><a href="#">Mobile App</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Regulation</a></li>
+                        <li><a href="index.html#contact">Contact Us</a></li>
+                        <li><a href="legal_support.html">Legal Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Risk Warning: Trading CFDs on leverage carries a high level of risk and may not be suitable for all investors. You could lose more than your initial deposit. You should not trade unless you understand the true extent of your exposure to the risk of loss. If you are at all unsure of the risks involved, please seek independent financial advice.</p>
+                <p style="margin-top: 15px;">© 2025 London Investment Markets Limited. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== MOBILE MENU =====
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // ===== SMOOTH SCROLL FOR NAVIGATION =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu if open
+                    document.querySelector('.nav-links').classList.remove('active');
+                    
+                    // Smooth scroll to target
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

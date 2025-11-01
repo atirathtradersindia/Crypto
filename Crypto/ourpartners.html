@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Partners | London Investment Markets Limited</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #1a3a8f;
+      --secondary: #00a3e0;
+      --accent: #ff6b00;
+      --dark: #121a36;
+      --light: #f5f7fa;
+      --gray: #6c757d;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #ffffff;
+      color: #111827;
+      line-height: 1.7;
+    }
+    
+    /* Header Styles - Matching Landing Page */
+    header {
+      background-color: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      gap: 10px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .logo h1 {
+      font-size: clamp(20px, 5vw, 24px);
+      color: var(--primary);
+      margin-left: 10px;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: var(--secondary);
+    }
+
+    .contact-info {
+      display: flex;
+      gap: 15px;
+      font-size: clamp(12px, 3vw, 14px);
+      flex-wrap: wrap;
+      justify-content: center;
+      flex: 1;
+      margin: 0 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: clamp(12px, 3vw, 14px);
+      white-space: nowrap;
+    }
+
+    .btn-login {
+      background: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-register {
+      background: var(--primary);
+      border: 1px solid var(--primary);
+      color: white;
+    }
+
+    .btn-login:hover {
+      background: rgba(26, 58, 143, 0.1);
+    }
+
+    .btn-register:hover {
+      background: #152b6e;
+    }
+
+    nav {
+      background-color: var(--primary);
+      width: 100%;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-links li {
+      position: relative;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      padding: 12px 15px;
+      display: block;
+      transition: background 0.3s;
+      font-size: clamp(12px, 3vw, 14px);
+    }
+
+    .nav-links a:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-links a.active {
+      background-color: rgba(255, 255, 255, 0.2);
+      font-weight: 600;
+    }
+
+    .dropdown {
+      position: absolute;
+      background: white;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      min-width: 180px;
+      display: none;
+      z-index: 10;
+    }
+
+    .dropdown a {
+      color: var(--dark);
+      padding: 10px 15px;
+    }
+
+    .dropdown a:hover {
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-links li:hover .dropdown {
+      display: block;
+    }
+
+    .mobile-menu {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: white;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .header-top {
+        flex-wrap: wrap;
+      }
+      .contact-info {
+        order: 3;
+        width: 100%;
+        margin: 10px 0 0;
+        justify-content: center;
+      }
+      .auth-buttons {
+        margin-left: auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-top {
+        flex-direction: row;
+        align-items: center;
+        padding: 10px 0;
+      }
+      .logo {
+        flex: 1;
+      }
+      .contact-info {
+        display: none;
+      }
+      .auth-buttons {
+        margin-left: auto;
+      }
+      
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--primary);
+        width: 100%;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links li {
+        width: 100%;
+      }
+
+      .nav-links a {
+        padding: 15px;
+        text-align: center;
+      }
+
+      .dropdown {
+        position: static;
+        box-shadow: none;
+        background: rgba(255, 255, 255, 0.1);
+        width: 100%;
+      }
+      
+      .dropdown a {
+        color: white;
+        padding-left: 30px;
+      }
+
+      .mobile-menu {
+        display: block;
+        position: absolute;
+        right: 15px;
+        top: 15px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo h1 {
+        font-size: clamp(18px, 4.5vw, 20px);
+      }
+      .btn {
+        padding: 6px 12px;
+        font-size: clamp(11px, 3vw, 12px);
+      }
+    }
+
+    /* Original Styles Remain Unchanged */
+    .section-title {
+      position: relative;
+      display: inline-block;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .section-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 50%;
+      height: 3px;
+      background: #0070f3;
+    }
+    .partner-card {
+      background: #f3f4f6;
+      padding: 1.5rem;
+      border-radius: 1rem;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .partner-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+    .partner-logo {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      margin: 0 auto 1rem auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header - Updated to match Landing page -->
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="logo">
+          <i class="fas fa-landmark fa-2x" style="color: var(--primary);"></i>
+          <h1>London <span>Investment</span> Markets <span> Ltd.,</span></h1>
+        </div>
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <span>+44 20 7123 4567</span>
+          </div>
+           <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>   
+            <span>123 Finance St, London, UK</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>support@limarketsltd.com</span>
+          </div>
+        </div>
+        <div class="auth-buttons">
+          <a href="login.html"><button class="btn btn-login">Login</button></a>
+          <a href="register.html"><button class="btn btn-register">Open Account</button></a>
+        </div>
+      </div>
+    </div>
+    <nav>
+      <div class="container">
+        <div class="mobile-menu">
+          <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#">About</a>
+            <div class="dropdown">
+              <a href="overview.html">Overview</a>
+              <a href="team.html">Our Team</a>
+              <a href="global.html">Global Presence</a>
+            </div>
+          </li>
+          <li><a href="#">Partners</a>
+            <div class="dropdown">
+              <a href="ourpartners.html" class="active">Our Partners</a>
+              <a href="becomepartner.html">Become a Partner</a>
+            </div>
+          </li>
+          <li><a href="#">Trading</a>
+            <div class="dropdown">
+              <a href="forex.html">Forex</a>
+              <a href="cryptocurrency.html">Cryptocurrency</a>
+              <a href="#">Commodities</a>
+              <a href="#">Shares</a>
+              <a href="webtrader.html">Web Trader</a>
+              <a href="#">Mobile App</a>
+            </div>
+          </li>
+          <li><a href="#">Platforms</a></li>
+          <li><a href="#">Education</a>
+            <div class="dropdown">
+              <a href="courses.html">Trading Courses</a>
+              <a href="webinar.html">Webinars</a>
+              <a href="market.html">Market Analysis</a>
+            </div>
+          </li>
+          <li><a href="#">Support</a>
+            <div class="dropdown">
+              <a href="faq.html">FAQ's</a>
+              <a href="legal_support.html">Legal Support</a>
+            </div>
+          </li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section with Video Background -->
+  <section class="relative h-[500px] md:h-[700px] flex items-center justify-center text-center overflow-hidden">
+    <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover z-0">
+      <source src="./cryptobg1.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+    <div class="absolute inset-0 bg-black/60 z-10"></div>
+    <div class="relative z-20">
+      <h2 class="text-4xl md:text-5xl font-bold text-white">Our Partners</h2>
+      <p class="text-gray-300 mt-3 text-lg md:text-xl">Trusted Partnerships Across Your Region</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-6 py-16 space-y-20">
+
+    <!-- Introduction -->
+    <section>
+      <h3 class="section-title text-2xl mb-6">Our Trusted Partners</h3>
+      <p class="mb-6">
+        London Investment Markets Limited collaborates with trusted partners in multiple regions to provide seamless services, reliable trading support, and localized assistance.
+        Our partners adhere to LIM's standards of compliance, transparency, and client-focused service.
+      </p>
+    </section>
+
+    <!-- Partners Grid -->
+    <section>
+      <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+
+        <!-- Partner 1 -->
+        <div class="partner-card">
+          <img src="https://www.vantagemarkets.com/wp-content/uploads/2024/05/vantage.com_.jpg" alt="Partner 1" class="partner-logo">
+          <h4 class="text-lg font-semibold">Vantage CFD</h4>
+          <p class="text-gray-600 mt-2">Location: London, UK</p>
+        </div>
+
+        <!-- Partner 2 -->
+        <div class="partner-card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTndEF8a_uItneh6lqAyHPShGPmoBFH0ljQkw&s" alt="Partner 2" class="partner-logo">
+          <h4 class="text-lg font-semibold">AVA Trade</h4>
+          <p class="text-gray-600 mt-2">Location: Dubai, UAE</p>
+        </div>
+
+        <!-- Partner 3 -->
+        <div class="partner-card">
+          <img src="https://yt3.googleusercontent.com/6ycDhUy2nHsULAUwfO7x2u6uzbybzicjJMiSMVdGhq9ImmK6vxsQGl7rYLDrJFPD0v-HK0WC=s900-c-k-c0x00ffffff-no-rj" alt="Partner 3" class="partner-logo">
+          <h4 class="text-lg font-semibold">IC Markets</h4>
+          <p class="text-gray-600 mt-2">Location: Singapore</p>
+        </div>
+
+        <!-- Partner 4 -->
+        <div class="partner-card">
+          <img src="https://experienciatopstep.com/wp-content/uploads/2023/03/logo_pepperstone-experiencia-topstep-588x350.webp" alt="Partner 4" class="partner-logo">
+          <h4 class="text-lg font-semibold">Pepperstone AE</h4>
+          <p class="text-gray-600 mt-2">Location: Oman</p>
+        </div>
+
+        <!-- Partner 5 -->
+        <div class="partner-card">
+          <img src="https://upload.wikimedia.org/wikipedia/en/b/b8/First_Prudential_Markets_logo.jpg" alt="Partner 5" class="partner-logo">
+          <h4 class="text-lg font-semibold">FP Markets</h4>
+          <p class="text-gray-600 mt-2">Location: Germany</p>
+        </div>
+
+        <!-- Partner 6 -->
+        <div class="partner-card">
+          <img src="https://elitecurrensea.com/wp-content/uploads/2022/07/bcaf56196c6cdf6995020e58fc36a2b0.png" alt="Partner 6" class="partner-logo">
+          <h4 class="text-lg font-semibold">EXness</h4>
+          <p class="text-gray-600 mt-2">Location: India</p>
+        </div>
+        <!-- Partner 7 -->
+        <div class="partner-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/1/15/XM-logo-2024.jpg" alt="Partner 5" class="partner-logo">
+          <h4 class="text-lg font-semibold">XM</h4>
+          <p class="text-gray-600 mt-2">Location: Germany</p>
+        </div>
+
+        <!-- Partner 8 -->
+        <div class="partner-card">
+          <img src="https://brokersselect.com/wp-content/uploads/2025/05/HFMLOGO.png" alt="Partner 6" class="partner-logo">
+          <h4 class="text-lg font-semibold">HFM Markets</h4>
+          <p class="text-gray-600 mt-2">Location: India</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-black border-t border-gray-800 py-6 text-center text-gray-400 text-sm">
+    <p>© 2025 London Investment Markets Limited. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    document.querySelector('.mobile-menu').addEventListener('click', function() {
+      document.querySelector('.nav-links').classList.toggle('active');
+    });
+    
+    // Highlight current page in navigation
+    document.addEventListener('DOMContentLoaded', function() {
+      const currentPage = window.location.pathname.split('/').pop();
+      const navLinks = document.querySelectorAll('.nav-links a');
+      
+      navLinks.forEach(link => {
+        if (link.getAttribute('href') === currentPage) {
+          link.classList.add('active');
+        }
+      });
+    });
+    
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', function(event) {
+      const navLinks = document.querySelector('.nav-links');
+      const mobileMenu = document.querySelector('.mobile-menu');
+      
+      if (!navLinks.contains(event.target) && !mobileMenu.contains(event.target) && navLinks.classList.contains('active')) {
+        navLinks.classList.remove('active');
+      }
+    });
+  </script>
+
+</body>
+</html>

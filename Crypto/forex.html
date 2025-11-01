@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forex Trading | London Investment Markets Limited</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #1a3a8f;
+      --secondary: #00a3e0;
+      --accent: #ff6b00;
+      --dark: #121a36;
+      --light: #f5f7fa;
+      --gray: #6c757d;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #ffffff;
+      color: #111827;
+      line-height: 1.7;
+    }
+    
+    /* Header Styles - Matching Landing Page */
+    header {
+      background-color: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      gap: 10px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .logo h1 {
+      font-size: clamp(20px, 5vw, 24px);
+      color: var(--primary);
+      margin-left: 10px;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: var(--secondary);
+    }
+
+    .contact-info {
+      display: flex;
+      gap: 15px;
+      font-size: clamp(12px, 3vw, 14px);
+      flex-wrap: wrap;
+      justify-content: center;
+      flex: 1;
+      margin: 0 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: clamp(12px, 3vw, 14px);
+      white-space: nowrap;
+    }
+
+    .btn-login {
+      background: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-register {
+      background: var(--primary);
+      border: 1px solid var(--primary);
+      color: white;
+    }
+
+    .btn-login:hover {
+      background: rgba(26, 58, 143, 0.1);
+    }
+
+    .btn-register:hover {
+      background: #152b6e;
+    }
+
+    nav {
+      background-color: var(--primary);
+      width: 100%;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-links li {
+      position: relative;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      padding: 12px 15px;
+      display: block;
+      transition: background 0.3s;
+      font-size: clamp(12px, 3vw, 14px);
+    }
+
+    .nav-links a:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-links a.active {
+      background-color: rgba(255, 255, 255, 0.2);
+      font-weight: 600;
+    }
+
+    .dropdown {
+      position: absolute;
+      background: white;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      min-width: 180px;
+      display: none;
+      z-index: 10;
+    }
+
+    .dropdown a {
+      color: var(--dark);
+      padding: 10px 15px;
+    }
+
+    .dropdown a:hover {
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-links li:hover .dropdown {
+      display: block;
+    }
+
+    .mobile-menu {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: white;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    /* Section Title */
+    .section-title {
+      position: relative;
+      display: inline-block;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .section-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 50%;
+      height: 3px;
+      background: #0070f3;
+    }
+
+    /* Instrument Cards */
+    .instrument-card {
+      background: #f3f4f6;
+      padding: 1.5rem;
+      border-radius: 1rem;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .instrument-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Live Forex Ticker */
+    .forex-ticker {
+      background: linear-gradient(135deg, #1a3a8f 0%, #152b6e 100%);
+      color: white;
+      padding: 15px 0;
+      overflow: hidden;
+    }
+
+    .ticker-content {
+      display: flex;
+      animation: ticker 30s linear infinite;
+    }
+
+    @keyframes ticker {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .forex-pair {
+      display: flex;
+      align-items: center;
+      margin: 0 30px;
+      white-space: nowrap;
+    }
+
+    .price-up {
+      color: #00ff88;
+    }
+
+    .price-down {
+      color: #ff4d4d;
+    }
+
+    /* Live Trading Widget */
+    .trading-widget {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+
+    .widget-header {
+      display: flex;
+      justify-content: between;
+      align-items: center;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 15px;
+    }
+
+    .price-change {
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .header-top {
+        flex-wrap: wrap;
+      }
+      .contact-info {
+        order: 3;
+        width: 100%;
+        margin: 10px 0 0;
+        justify-content: center;
+      }
+      .auth-buttons {
+        margin-left: auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-top {
+        flex-direction: row;
+        align-items: center;
+        padding: 10px 0;
+      }
+      .logo {
+        flex: 1;
+      }
+      .contact-info {
+        display: none;
+      }
+      .auth-buttons {
+        margin-left: auto;
+      }
+      
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--primary);
+        width: 100%;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links li {
+        width: 100%;
+      }
+
+      .nav-links a {
+        padding: 15px;
+        text-align: center;
+      }
+
+      .dropdown {
+        position: static;
+        box-shadow: none;
+        background: rgba(255, 255, 255, 0.1);
+        width: 100%;
+      }
+      
+      .dropdown a {
+        color: white;
+        padding-left: 30px;
+      }
+
+      .mobile-menu {
+        display: block;
+        position: absolute;
+        right: 15px;
+        top: 15px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo h1 {
+        font-size: clamp(18px, 4.5vw, 20px);
+      }
+      .btn {
+        padding: 6px 12px;
+        font-size: clamp(11px, 3vw, 12px);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header - Updated to match Landing page -->
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="logo">
+          <i class="fas fa-landmark fa-2x" style="color: var(--primary);"></i>
+          <h1>London <span>Investment</span> Markets <span>Limited</span></h1>
+        </div>
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <span>+44 20 7123 4567</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>support@limarketsltd.com</span>
+          </div>
+        </div>
+        <div class="auth-buttons">
+          <a href="login.html"><button class="btn btn-login">Login</button></a>
+          <a href="register.html"><button class="btn btn-register">Open Account</button></a>
+        </div>
+      </div>
+    </div>
+    <nav>
+      <div class="container">
+        <div class="mobile-menu">
+          <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#">About</a>
+            <div class="dropdown">
+              <a href="overview.html">Overview</a>
+              <a href="team.html">Our Team</a>
+              <a href="global.html">Global Presence</a>
+            </div>
+          </li>
+          <li><a href="#">Partners</a>
+            <div class="dropdown">
+              <a href="ourpartners.html">Our Partners</a>
+              <a href="partner.html">Become a Partner</a>
+            </div>
+          </li>
+          <li><a href="#">Trading</a>
+            <div class="dropdown">
+              <a href="forex.html" class="active">Forex</a>
+              <a href="cryptocurrency.html">Cryptocurrency</a>
+              <a href="#">Commodities</a>
+              <a href="#">Shares</a>
+              <a href="webtrader.html">Web Trader</a>
+              <a href="#">Mobile App</a>
+            </div>
+          </li>
+          <li><a href="#">Platforms</a></li>
+          <li><a href="#">Education</a>
+            <div class="dropdown">
+              <a href="courses.html">Trading Courses</a>
+              <a href="webinar.html">Webinars</a>
+              <a href="market.html">Market Analysis</a>
+            </div>
+          </li>
+          <li><a href="#">Support</a>
+            <div class="dropdown">
+              <a href="faq.html">FAQ's</a>
+              <a href="legal_support.html">Legal Support</a>
+            </div>
+          </li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Live Forex Ticker -->
+  <section class="forex-ticker">
+    <div class="ticker-content" id="forex-ticker">
+      <!-- Ticker content will be populated by JavaScript -->
+    </div>
+  </section>
+
+  <!-- Hero Section with Video Background -->
+  <section class="relative h-[500px] md:h-[700px] flex items-center justify-center text-center overflow-hidden">
+    <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover z-0">
+      <source src="./forexbg.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+    <div class="absolute inset-0 bg-black/60 z-10"></div>
+    <div class="relative z-20 text-white max-w-4xl mx-auto px-4">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">Forex Trading</h2>
+      <p class="text-xl md:text-2xl mb-6">Access Global Forex Markets with Confidence</p>
+      <p class="text-lg mb-8">Trade 100+ currency pairs with institutional-grade liquidity, tight spreads, and lightning-fast execution.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="register.html" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg transition duration-300">
+          Start Trading Now
+        </a>
+        <a href="#live-rates" class="bg-transparent border-2 border-white hover:bg-white hover:text-blue-600 text-white font-bold py-3 px-8 rounded-lg transition duration-300">
+          View Live Rates
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-6 py-16 space-y-20">
+
+    <!-- Live Forex Rates -->
+    <section id="live-rates">
+      <h3 class="section-title text-2xl mb-6">Live Forex Rates</h3>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Live rates will be populated by JavaScript -->
+      </div>
+    </section>
+
+    <!-- Forex Overview -->
+    <section>
+      <h3 class="section-title text-2xl mb-6">What is Forex Trading?</h3>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div>
+          <p class="mb-4">
+            Forex (Foreign Exchange) trading involves buying and selling currency pairs from around the world.
+            It's the largest and most liquid financial market globally, with over <strong>$6.6 trillion</strong> traded daily.
+          </p>
+          <p class="mb-4">
+            London Investment Markets Limited provides traders with access to <strong>100+ major, minor, and exotic currency pairs</strong>
+            through an advanced trading platform, ensuring fast execution, competitive spreads, and deep liquidity.
+          </p>
+          <p>
+            Our institutional-grade infrastructure ensures you get the best possible prices with execution speeds under 50ms.
+          </p>
+        </div>
+        <div class="bg-gray-50 p-6 rounded-xl">
+          <h4 class="text-lg font-semibold mb-4">Key Market Hours (GMT)</h4>
+          <div class="space-y-3">
+            <div class="flex justify-between">
+              <span>Asian Session</span>
+              <span class="font-semibold">00:00 - 09:00</span>
+            </div>
+            <div class="flex justify-between">
+              <span>European Session</span>
+              <span class="font-semibold">07:00 - 16:00</span>
+            </div>
+            <div class="flex justify-between">
+              <span>US Session</span>
+              <span class="font-semibold">12:00 - 21:00</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Market Close</span>
+              <span class="font-semibold">21:00 - 00:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits of Trading Forex -->
+    <section>
+      <h3 class="section-title text-2xl mb-6">Why Trade Forex with LIM?</h3>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-blue-50 p-6 rounded-xl">
+          <i class="fas fa-bolt text-blue-600 text-2xl mb-3"></i>
+          <h4 class="text-lg font-semibold mb-2">Ultra-Fast Execution</h4>
+          <p class="text-gray-600">Trade execution under 50ms with no requotes</p>
+        </div>
+        <div class="bg-blue-50 p-6 rounded-xl">
+          <i class="fas fa-chart-line text-blue-600 text-2xl mb-3"></i>
+          <h4 class="text-lg font-semibold mb-2">Tight Spreads</h4>
+          <p class="text-gray-600">From 0.0 pips on major currency pairs</p>
+        </div>
+        <div class="bg-blue-50 p-6 rounded-xl">
+          <i class="fas fa-shield-alt text-blue-600 text-2xl mb-3"></i>
+          <h4 class="text-lg font-semibold mb-2">Secure Trading</h4>
+          <p class="text-gray-600">Segregated client funds and regulation</p>
+        </div>
+        <div class="bg-blue-50 p-6 rounded-xl">
+          <i class="fas fa-mobile-alt text-blue-600 text-2xl mb-3"></i>
+          <h4 class="text-lg font-semibold mb-2">Multi-Platform</h4>
+          <p class="text-gray-600">MT4, MT5, Web Trader & Mobile Apps</p>
+        </div>
+        <div class="bg-blue-50 p-6 rounded-xl">
+          <i class="fas fa-globe text-blue-600 text-2xl mb-3"></i>
+          <h4 class="text-lg font-semibold mb-2">Global Markets</h4>
+          <p class="text-gray-600">100+ currency pairs available</p>
+        </div>
+        <div class="bg-blue-50 p-6 rounded-xl">
+          <i class="fas fa-headset text-blue-600 text-2xl mb-3"></i>
+          <h4 class="text-lg font-semibold mb-2">24/5 Support</h4>
+          <p class="text-gray-600">Multilingual customer support</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Currency Pairs -->
+    <section>
+      <h3 class="section-title text-2xl mb-6">Popular Currency Pairs</h3>
+      <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+        <div class="instrument-card">
+          <h4 class="text-lg font-semibold">EUR/USD</h4>
+          <p class="text-gray-600 mt-2">Euro vs US Dollar</p>
+          <div class="mt-3">
+            <span class="text-2xl font-bold" id="eurusd-price">1.0854</span>
+            <span class="price-up ml-2">+0.12%</span>
+          </div>
+        </div>
+        <div class="instrument-card">
+          <h4 class="text-lg font-semibold">GBP/USD</h4>
+          <p class="text-gray-600 mt-2">British Pound vs US Dollar</p>
+          <div class="mt-3">
+            <span class="text-2xl font-bold" id="gbpusd-price">1.2658</span>
+            <span class="price-up ml-2">+0.08%</span>
+          </div>
+        </div>
+        <div class="instrument-card">
+          <h4 class="text-lg font-semibold">USD/JPY</h4>
+          <p class="text-gray-600 mt-2">US Dollar vs Japanese Yen</p>
+          <div class="mt-3">
+            <span class="text-2xl font-bold" id="usdjpy-price">148.23</span>
+            <span class="price-down ml-2">-0.15%</span>
+          </div>
+        </div>
+        <div class="instrument-card">
+          <h4 class="text-lg font-semibold">AUD/USD</h4>
+          <p class="text-gray-600 mt-2">Australian Dollar vs US Dollar</p>
+          <div class="mt-3">
+            <span class="text-2xl font-bold" id="audusd-price">0.6521</span>
+            <span class="price-up ml-2">+0.05%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trading Platforms -->
+    <section>
+      <h3 class="section-title text-2xl mb-6">Advanced Trading Platforms</h3>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div>
+          <h4 class="text-xl font-semibold mb-4">MetaTrader 4 & 5</h4>
+          <p class="mb-4">
+            Access the world's most popular trading platforms with advanced charting tools, 
+            technical indicators, automated trading (Expert Advisors), and full mobile access.
+          </p>
+          <ul class="space-y-2">
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-500 mr-2"></i>
+              <span>Advanced charting with 30+ indicators</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-500 mr-2"></i>
+              <span>Automated trading strategies</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-500 mr-2"></i>
+              <span>Mobile trading apps</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-500 mr-2"></i>
+              <span>One-click trading</span>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xl font-semibold mb-4">LIM Web Trader</h4>
+          <p class="mb-4">
+            Our proprietary web-based platform offers seamless trading experience 
+            with no downloads required. Access your account from any device.
+          </p>
+          <ul class="space-y-2">
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-500 mr-2"></i>
+              <span>No software installation</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-500 mr-2"></i>
+              <span>Cross-platform compatibility</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-500 mr-2"></i>
+              <span>Advanced risk management</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-500 mr-2"></i>
+              <span>Real-time market news</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-black border-t border-gray-800 py-6 text-center text-gray-400 text-sm">
+    <p>© 2025 London Investment Markets Limited. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    document.querySelector('.mobile-menu').addEventListener('click', function() {
+      document.querySelector('.nav-links').classList.toggle('active');
+    });
+    
+    // Highlight current page in navigation
+    document.addEventListener('DOMContentLoaded', function() {
+      const currentPage = window.location.pathname.split('/').pop();
+      const navLinks = document.querySelectorAll('.nav-links a');
+      
+      navLinks.forEach(link => {
+        if (link.getAttribute('href') === currentPage) {
+          link.classList.add('active');
+        }
+      });
+      
+      // Initialize live forex data
+      initializeForexData();
+    });
+    
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', function(event) {
+      const navLinks = document.querySelector('.nav-links');
+      const mobileMenu = document.querySelector('.mobile-menu');
+      
+      if (!navLinks.contains(event.target) && !mobileMenu.contains(event.target) && navLinks.classList.contains('active')) {
+        navLinks.classList.remove('active');
+      }
+    });
+
+    // Live Forex Data Simulation
+    function initializeForexData() {
+      const majorPairs = [
+        { symbol: 'EUR/USD', price: 1.0854, change: 0.0012 },
+        { symbol: 'GBP/USD', price: 1.2658, change: 0.0010 },
+        { symbol: 'USD/JPY', price: 148.23, change: -0.22 },
+        { symbol: 'USD/CHF', price: 0.8796, change: -0.0008 },
+        { symbol: 'AUD/USD', price: 0.6521, change: 0.0003 },
+        { symbol: 'USD/CAD', price: 1.3542, change: -0.0015 },
+        { symbol: 'NZD/USD', price: 0.6018, change: 0.0005 },
+        { symbol: 'EUR/GBP', price: 0.8572, change: 0.0004 }
+      ];
+
+      // Populate ticker
+      const ticker = document.getElementById('forex-ticker');
+      majorPairs.forEach(pair => {
+        const pairElement = document.createElement('div');
+        pairElement.className = 'forex-pair';
+        const changePercent = ((pair.change / pair.price) * 100).toFixed(2);
+        const changeClass = pair.change >= 0 ? 'price-up' : 'price-down';
+        
+        pairElement.innerHTML = `
+          <span class="font-semibold mr-2">${pair.symbol}</span>
+          <span class="mr-2">${pair.price.toFixed(4)}</span>
+          <span class="${changeClass}">${pair.change >= 0 ? '+' : ''}${changePercent}%</span>
+        `;
+        ticker.appendChild(pairElement);
+      });
+
+      // Populate live rates section
+      const liveRatesSection = document.querySelector('#live-rates .grid');
+      majorPairs.forEach(pair => {
+        const changePercent = ((pair.change / pair.price) * 100).toFixed(2);
+        const changeClass = pair.change >= 0 ? 'price-up' : 'price-down';
+        const changeBg = pair.change >= 0 ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800';
+        
+        const rateCard = document.createElement('div');
+        rateCard.className = 'trading-widget';
+        rateCard.innerHTML = `
+          <div class="widget-header">
+            <h4 class="text-lg font-semibold">${pair.symbol}</h4>
+            <span class="price-change ${changeBg}">${pair.change >= 0 ? '+' : ''}${changePercent}%</span>
+          </div>
+          <div class="text-center">
+            <div class="text-3xl font-bold mb-2">${pair.price.toFixed(4)}</div>
+            <div class="flex justify-between text-sm text-gray-600">
+              <span>High: ${(pair.price + 0.002).toFixed(4)}</span>
+              <span>Low: ${(pair.price - 0.002).toFixed(4)}</span>
+            </div>
+          </div>
+        `;
+        liveRatesSection.appendChild(rateCard);
+      });
+
+      // Simulate live price updates
+      setInterval(() => {
+        majorPairs.forEach(pair => {
+          // Small random price movement
+          const movement = (Math.random() - 0.5) * 0.0005;
+          pair.price += movement;
+          pair.change += movement;
+          
+          // Update displayed prices
+          const priceElement = document.getElementById(`${pair.symbol.toLowerCase().replace('/', '')}-price`);
+          if (priceElement) {
+            priceElement.textContent = pair.price.toFixed(4);
+            
+            // Update change indicator
+            const changePercent = ((pair.change / pair.price) * 100).toFixed(2);
+            const changeElement = priceElement.nextElementSibling;
+            changeElement.textContent = `${pair.change >= 0 ? '+' : ''}${changePercent}%`;
+            changeElement.className = pair.change >= 0 ? 'price-up ml-2' : 'price-down ml-2';
+          }
+        });
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Become a Partner | London Investment Markets Limited</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #1a3a8f;
+      --secondary: #00a3e0;
+      --accent: #ff6b00;
+      --dark: #121a36;
+      --light: #f5f7fa;
+      --gray: #6c757d;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #ffffff;
+      color: #111827;
+      line-height: 1.7;
+    }
+    
+    /* Header Styles - Matching Landing Page */
+    header {
+      background-color: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      gap: 10px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .logo h1 {
+      font-size: clamp(20px, 5vw, 24px);
+      color: var(--primary);
+      margin-left: 10px;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: var(--secondary);
+    }
+
+    .contact-info {
+      display: flex;
+      gap: 15px;
+      font-size: clamp(12px, 3vw, 14px);
+      flex-wrap: wrap;
+      justify-content: center;
+      flex: 1;
+      margin: 0 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: clamp(12px, 3vw, 14px);
+      white-space: nowrap;
+    }
+
+    .btn-login {
+      background: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-register {
+      background: var(--primary);
+      border: 1px solid var(--primary);
+      color: white;
+    }
+
+    .btn-login:hover {
+      background: rgba(26, 58, 143, 0.1);
+    }
+
+    .btn-register:hover {
+      background: #152b6e;
+    }
+
+    nav {
+      background-color: var(--primary);
+      width: 100%;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-links li {
+      position: relative;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      padding: 12px 15px;
+      display: block;
+      transition: background 0.3s;
+      font-size: clamp(12px, 3vw, 14px);
+    }
+
+    .nav-links a:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-links a.active {
+      background-color: rgba(255, 255, 255, 0.2);
+      font-weight: 600;
+    }
+
+    .dropdown {
+      position: absolute;
+      background: white;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      min-width: 180px;
+      display: none;
+      z-index: 10;
+    }
+
+    .dropdown a {
+      color: var(--dark);
+      padding: 10px 15px;
+    }
+
+    .dropdown a:hover {
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-links li:hover .dropdown {
+      display: block;
+    }
+
+    .mobile-menu {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: white;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    /* Section Title */
+    .section-title {
+      position: relative;
+      display: inline-block;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .section-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 50%;
+      height: 3px;
+      background: #0070f3;
+    }
+
+    /* Partner Benefits */
+    .benefit-card {
+      background: #f3f4f6;
+      padding: 1.5rem;
+      border-radius: 1rem;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 100%;
+    }
+    .benefit-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+    .benefit-icon {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    /* Form Styles */
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #d1d5db;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26, 58, 143, 0.1);
+    }
+    .form-textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .submit-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.75rem 2rem;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+      width: 100%;
+    }
+    .submit-btn:hover {
+      background: #152b6e;
+    }
+
+    /* Stats Section */
+    .stat-card {
+      text-align: center;
+      padding: 1.5rem;
+    }
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .stat-label {
+      color: var(--gray);
+      font-size: 1rem;
+    }
+
+    /* Testimonial */
+    .testimonial-card {
+      background: #f8fafc;
+      padding: 2rem;
+      border-radius: 1rem;
+      border-left: 4px solid var(--primary);
+    }
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+    .testimonial-author {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .header-top {
+        flex-wrap: wrap;
+      }
+      .contact-info {
+        order: 3;
+        width: 100%;
+        margin: 10px 0 0;
+        justify-content: center;
+      }
+      .auth-buttons {
+        margin-left: auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-top {
+        flex-direction: row;
+        align-items: center;
+        padding: 10px 0;
+      }
+      .logo {
+        flex: 1;
+      }
+      .contact-info {
+        display: none;
+      }
+      .auth-buttons {
+        margin-left: auto;
+      }
+      
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--primary);
+        width: 100%;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links li {
+        width: 100%;
+      }
+
+      .nav-links a {
+        padding: 15px;
+        text-align: center;
+      }
+
+      .dropdown {
+        position: static;
+        box-shadow: none;
+        background: rgba(255, 255, 255, 0.1);
+        width: 100%;
+      }
+      
+      .dropdown a {
+        color: white;
+        padding-left: 30px;
+      }
+
+      .mobile-menu {
+        display: block;
+        position: absolute;
+        right: 15px;
+        top: 15px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo h1 {
+        font-size: clamp(18px, 4.5vw, 20px);
+      }
+      .btn {
+        padding: 6px 12px;
+        font-size: clamp(11px, 3vw, 12px);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header - Matching Landing Page -->
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="logo">
+          <i class="fas fa-landmark fa-2x" style="color: var(--primary);"></i>
+          <h1>London <span>Investment</span> Markets <span> Ltd.,</span></h1>
+        </div>
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <span>+44 20 7123 4567</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>   
+            <span>123 Finance St, London, UK</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>support@limarketsltd.com</span>
+          </div>
+        </div>
+        <div class="auth-buttons">
+          <a href="login.html"><button class="btn btn-login">Login</button></a>
+          <a href="register.html"><button class="btn btn-register">Open Account</button></a>
+        </div>
+      </div>
+    </div>
+    <nav>
+      <div class="container">
+        <div class="mobile-menu">
+          <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#">About</a>
+            <div class="dropdown">
+              <a href="overview.html">Overview</a>
+              <a href="team.html">Our Team</a>
+              <a href="global.html">Global Presence</a>
+            </div>
+          </li>
+          <li><a href="#">Partners</a>
+            <div class="dropdown">
+              <a href="ourpartners.html">Our Partners</a>
+            </div>
+          </li>
+          <li><a href="#">Trading</a>
+            <div class="dropdown">
+              <a href="forex.html">Forex</a>
+              <a href="cryptocurrency.html">Cryptocurrency</a>
+              <a href="#">Commodities</a>
+              <a href="#">Shares</a>
+            </div>
+          </li>
+          <li><a href="#">Platforms</a>
+            <div class="dropdown">
+              <a href="webtrader.html">Web Trader</a>
+              <a href="mobiletrader.html">Mobile Trader</a>
+            </div>
+            </li>
+          <li><a href="#">Education</a>
+            <div class="dropdown">
+              <a href="courses.html">Trading Courses</a>
+              <a href="webinar.html">Webinars</a>
+              <a href="market.html">Market Analysis</a>
+            </div>
+          </li>
+          <li><a href="#">Support</a>
+            <div class="dropdown">
+              <a href="faq.html">FAQ's</a>
+              <a href="legal_support.html">Legal Support</a>
+            </div>
+          </li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section with Video Background -->
+  <section class="relative h-[500px] md:h-[700px] flex items-center justify-center text-center overflow-hidden">
+    <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover z-0">
+      <source src="./Partnerbg.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+    <div class="absolute inset-0 bg-black/60 z-10"></div>
+    <div class="relative z-20 text-white max-w-3xl mx-auto px-4">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">Become a Partner</h2>
+      <p class="text-xl md:text-2xl mb-6">Join Our Global Network of Financial Partners</p>
+      <p class="text-lg mb-8">Grow your business with London Investment Markets and access exclusive partnership benefits, advanced trading technology, and global market opportunities.</p>
+      <a href="#partner-form" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg transition duration-300 inline-block">
+        Apply Now
+      </a>
+    </div>
+  </section>
+  <!-- Partnership Benefits -->
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-6">
+      <h3 class="section-title text-3xl mb-12 text-center">Partnership Benefits</h3>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h4 class="text-xl font-semibold mb-3">Revenue Sharing</h4>
+          <p class="text-gray-600">Competitive commission structure with transparent revenue sharing models.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <i class="fas fa-tools"></i>
+          </div>
+          <h4 class="text-xl font-semibold mb-3">Advanced Technology</h4>
+          <p class="text-gray-600">Access to cutting-edge trading platforms and tools for your clients.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <i class="fas fa-globe"></i>
+          </div>
+          <h4 class="text-xl font-semibold mb-3">Global Reach</h4>
+          <p class="text-gray-600">Tap into our international network and expand your market presence.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <i class="fas fa-headset"></i>
+          </div>
+          <h4 class="text-xl font-semibold mb-3">Dedicated Support</h4>
+          <p class="text-gray-600">Personalized account management and 24/5 multilingual support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partnership Stats -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-6">
+      <h3 class="section-title text-3xl mb-12 text-center">Why Partner With Us</h3>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div class="stat-card">
+          <div class="stat-number">500+</div>
+          <div class="stat-label">Active Partners</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">$10M+</div>
+          <div class="stat-label">Partner Earnings</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">24/5</div>
+          <div class="stat-label">Support Available</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">15+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partnership Types -->
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-6">
+      <h3 class="section-title text-3xl mb-12 text-center">Partnership Programs</h3>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-xl shadow-lg p-8 text-center">
+          <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <i class="fas fa-user-tie text-blue-600 text-2xl"></i>
+          </div>
+          <h4 class="text-xl font-semibold mb-4">Introducing Broker (IB)</h4>
+          <p class="text-gray-600 mb-6">Refer clients to LIM and earn commissions on their trading activity.</p>
+          <ul class="text-left space-y-2 mb-6">
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-500 mr-2"></i>
+              <span>Competitive rebates</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-500 mr-2"></i>
+              <span>Marketing support</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-500 mr-2"></i>
+              <span>Real-time reporting</span>
+            </li>
+          </ul>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-lg p-8 text-center border-2 border-blue-500 relative">
+          <div class="absolute top-0 right-0 bg-blue-500 text-white px-4 py-1 rounded-bl-lg rounded-tr-xl text-sm font-semibold">
+            Most Popular
+          </div>
+          <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <i class="fas fa-building text-blue-600 text-2xl"></i>
+          </div>
+          <h4 class="text-xl font-semibold mb-4">Affiliate Partner</h4>
+          <p class="text-gray-600 mb-6">Promote LIM through your network and earn fixed commissions.</p>
+          <ul class="text-left space-y-2 mb-6">
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-500 mr-2"></i>
+              <span>Fixed CPA model</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-500 mr-2"></i>
+              <span>Marketing materials</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-500 mr-2"></i>
+              <span>Dedicated manager</span>
+            </li>
+          </ul>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-lg p-8 text-center">
+          <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <i class="fas fa-handshake text-blue-600 text-2xl"></i>
+          </div>
+          <h4 class="text-xl font-semibold mb-4">White Label</h4>
+          <p class="text-gray-600 mb-6">Launch your own branded trading business with our technology.</p>
+          <ul class="text-left space-y-2 mb-6">
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-500 mr-2"></i>
+              <span>Custom branding</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-500 mr-2"></i>
+              <span>Full platform access</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-500 mr-2"></i>
+              <span>Back-office support</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partnership Video -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <h3 class="section-title text-3xl mb-6">Watch Our Partnership Story</h3>
+          <p class="text-gray-600 mb-6">
+            Discover how our partners have successfully grown their businesses with London Investment Markets. 
+            Learn about our partnership programs, support systems, and the success stories of our global network.
+          </p>
+          <div class="space-y-4">
+            <div class="flex items-start">
+              <i class="fas fa-play-circle text-blue-500 text-xl mt-1 mr-3"></i>
+              <div>
+                <h4 class="font-semibold">Comprehensive Training</h4>
+                <p class="text-gray-600">We provide extensive training and resources to ensure your success.</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <i class="fas fa-chart-bar text-blue-500 text-xl mt-1 mr-3"></i>
+              <div>
+                <h4 class="font-semibold">Advanced Analytics</h4>
+                <p class="text-gray-600">Access real-time reporting and performance analytics.</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <i class="fas fa-users text-blue-500 text-xl mt-1 mr-3"></i>
+              <div>
+                <h4 class="font-semibold">Community Network</h4>
+                <p class="text-gray-600">Join our exclusive partner community for collaboration and insights.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+       <div class="relative">
+  <div class="bg-gray-200 rounded-xl overflow-hidden aspect-video">
+    <video class="w-full h-full object-cover" autoplay muted loop playsinline>
+      <source src="bg1.mp4" type="video/mp4">
+      <source src="./partnership-video.webm" type="video/webm">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+</div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <button class="bg-blue-600 hover:bg-blue-700 text-white rounded-full w-16 h-16 flex items-center justify-center transition duration-300">
+              <i class="fas fa-play text-xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-6">
+      <h3 class="section-title text-3xl mb-12 text-center">Partner Testimonials</h3>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="testimonial-card">
+          <div class="testimonial-text">
+            "Partnering with London Investment Markets has transformed our business. The support team is exceptional, and the revenue sharing model is truly competitive. Our clients appreciate the advanced trading platforms."
+          </div>
+          <div class="testimonial-author">- James Wilson, Financial Partners UK</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-text">
+            "The white label solution provided by LIM allowed us to launch our branded trading platform in just 3 months. The technology is robust, and their partnership team guided us through every step of the process."
+          </div>
+          <div class="testimonial-author">- Sarah Chen, TradeSmart Asia</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partnership Form -->
+  <section id="partner-form" class="py-16 bg-white">
+    <div class="container mx-auto px-6 max-w-4xl">
+      <h3 class="section-title text-3xl mb-12 text-center">Apply for Partnership</h3>
+      <form class="bg-gray-50 rounded-xl p-8 shadow-lg">
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <div class="form-group">
+            <label class="form-label" for="first-name">First Name *</label>
+            <input type="text" id="first-name" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="last-name">Last Name *</label>
+            <input type="text" id="last-name" class="form-input" required>
+          </div>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address *</label>
+            <input type="email" id="email" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="phone">Phone Number *</label>
+            <input type="tel" id="phone" class="form-input" required>
+          </div>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <div class="form-group">
+            <label class="form-label" for="company">Company Name</label>
+            <input type="text" id="company" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="website">Website</label>
+            <input type="url" id="website" class="form-input" placeholder="https://">
+          </div>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <div class="form-group">
+            <label class="form-label" for="country">Country *</label>
+            <select id="country" class="form-select" required>
+              <option value="">Select Country</option>
+              <option value="uk">United Kingdom</option>
+              <option value="uae">United Arab Emirates</option>
+              <option value="singapore">Singapore</option>
+              <option value="oman">Oman</option>
+              <option value="germany">Germany</option>
+              <option value="india">India</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="partnership-type">Partnership Type *</label>
+            <select id="partnership-type" class="form-select" required>
+              <option value="">Select Type</option>
+              <option value="ib">Introducing Broker (IB)</option>
+              <option value="affiliate">Affiliate Partner</option>
+              <option value="white-label">White Label</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-group mb-6">
+          <label class="form-label" for="experience">Trading/Financial Experience *</label>
+          <select id="experience" class="form-select" required>
+            <option value="">Select Experience Level</option>
+            <option value="beginner">Beginner (0-1 years)</option>
+            <option value="intermediate">Intermediate (1-3 years)</option>
+            <option value="experienced">Experienced (3-5 years)</option>
+            <option value="expert">Expert (5+ years)</option>
+          </select>
+        </div>
+        
+        <div class="form-group mb-6">
+          <label class="form-label" for="message">Tell us about your business and partnership goals *</label>
+          <textarea id="message" class="form-textarea" required></textarea>
+        </div>
+        
+        <div class="form-group mb-6">
+          <label class="form-label" for="how-heard">How did you hear about us?</label>
+          <select id="how-heard" class="form-select">
+            <option value="">Select Option</option>
+            <option value="search">Search Engine</option>
+            <option value="social">Social Media</option>
+            <option value="referral">Referral</option>
+            <option value="event">Industry Event</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        
+        <div class="form-group mb-6">
+          <label class="flex items-center">
+            <input type="checkbox" class="mr-2" required>
+            <span>I agree to the <a href="#" class="text-blue-600 hover:underline">Terms & Conditions</a> and <a href="#" class="text-blue-600 hover:underline">Privacy Policy</a> *</span>
+          </label>
+        </div>
+        
+        <button type="submit" class="submit-btn">Submit Application</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black border-t border-gray-800 py-6 text-center text-gray-400 text-sm">
+    <p>© 2025 London Investment Markets Limited. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    document.querySelector('.mobile-menu').addEventListener('click', function() {
+      document.querySelector('.nav-links').classList.toggle('active');
+    });
+    
+    // Highlight current page in navigation
+    document.addEventListener('DOMContentLoaded', function() {
+      const currentPage = window.location.pathname.split('/').pop();
+      const navLinks = document.querySelectorAll('.nav-links a');
+      
+      navLinks.forEach(link => {
+        if (link.getAttribute('href') === currentPage) {
+          link.classList.add('active');
+        }
+      });
+    });
+    
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', function(event) {
+      const navLinks = document.querySelector('.nav-links');
+      const mobileMenu = document.querySelector('.mobile-menu');
+      
+      if (!navLinks.contains(event.target) && !mobileMenu.contains(event.target) && navLinks.classList.contains('active')) {
+        navLinks.classList.remove('active');
+      }
+    });
+
+    // Form submission
+    document.querySelector('form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Thank you for your partnership application! We will contact you within 2 business days.');
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>

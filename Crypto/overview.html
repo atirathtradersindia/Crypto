@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>London Investment Markets Limited | CFD Trading</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #ffffff;
+      color: #101024;
+      line-height: 1.7;
+    }
+    .section-title {
+      position: relative;
+      display: inline-block;
+      font-weight: 600;
+      color: #0e0e1f;
+    }
+    .section-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 50%;
+      height: 3px;
+      background: #0070f3;
+    }
+    ul li {
+      margin-bottom: 0.5rem;
+    }
+    
+    /* Landing Page Header Styles */
+    :root {
+      --primary: #1a3a8f;
+      --secondary: #00a3e0;
+      --accent: #ff6b00;
+      --dark: #121a36;
+      --light: #f5f7fa;
+      --gray: #6c757d;
+    }
+    
+    /* Fixed Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+    
+    .logo h1 {
+      font-size: clamp(20px, 5vw, 24px);
+      color: var(--primary);
+      margin-left: 10px;
+    }
+    
+    .logo span {
+      color: var(--secondary);
+    }
+    
+    .contact-info {
+      display: flex;
+      gap: 15px;
+      font-size: clamp(12px, 3vw, 14px);
+      flex-wrap: wrap;
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    
+    .auth-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    
+    .btn {
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: clamp(12px, 3vw, 14px);
+    }
+    
+    .btn-login {
+      background: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+    }
+    
+    .btn-register {
+      background: var(--primary);
+      border: 1px solid var(--primary);
+      color: white;
+    }
+    
+    .btn-login:hover {
+      background: rgba(26, 58, 143, 0.1);
+    }
+    
+    .btn-register:hover {
+      background: #152b6e;
+    }
+    
+    nav {
+      background-color: var(--primary);
+      width: 100%;
+      position: relative;
+      z-index: 101;
+    }
+    
+    .nav-links {
+      display: flex;
+      list-style: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+      z-index: 102;
+    }
+    
+    .nav-links li {
+      position: relative;
+    }
+    
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      padding: 12px 15px;
+      display: block;
+      transition: background 0.3s;
+      font-size: clamp(12px, 3vw, 14px);
+    }
+    
+    .nav-links a:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .nav-links a.active {
+      background-color: rgba(255, 255, 255, 0.2);
+      font-weight: 600;
+    }
+    
+    .dropdown {
+      position: absolute;
+      background: white;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      min-width: 180px;
+      display: none;
+      z-index: 103;
+    }
+    
+    .dropdown a {
+      color: var(--dark);
+      padding: 10px 15px;
+    }
+    
+    .dropdown a:hover {
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+    
+    .nav-links li:hover .dropdown {
+      display: block;
+    }
+    
+    .mobile-menu {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: white;
+    }
+    
+    /* Hero Section - Fixed positioning */
+    .hero-section {
+      position: relative;
+      margin-top: 0; /* Remove any margin that might cause overlap */
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .header-top {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 0;
+      }
+      .contact-info {
+        margin: 10px 0;
+        justify-content: center;
+        width: 100%;
+      }
+      .auth-buttons {
+        justify-content: center;
+        width: 100%;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--primary);
+        width: 100%;
+        z-index: 104;
+      }
+    
+      .nav-links.active {
+        display: flex;
+      }
+    
+      .nav-links li {
+        width: 100%;
+      }
+    
+      .nav-links a {
+        padding: 15px;
+        text-align: center;
+      }
+    
+      .dropdown {
+        position: static;
+        box-shadow: none;
+        background: rgba(255, 255, 255, 0.1);
+        width: 100%;
+      }
+      
+      .dropdown a {
+        color: white;
+        padding-left: 30px;
+      }
+    
+      .mobile-menu {
+        display: block;
+        position: absolute;
+        right: 15px;
+        top: 15px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .logo h1 {
+        font-size: clamp(18px, 4.5vw, 20px);
+      }
+      .btn {
+        padding: 6px 12px;
+        font-size: clamp(11px, 3vw, 12px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header - Fixed positioning -->
+  <header>
+    <div class="container mx-auto px-6">
+      <div class="header-top">
+        <div class="logo">
+          <i class="fas fa-landmark fa-2x" style="color: var(--primary);"></i>
+          <h1>London <span>Investment</span> Markets <span> Ltd.,</span></h1>
+        </div>
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <span>+44 20 7123 4567</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>   
+            <span>123 Finance St, London, UK</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>support@limarketsltd.com</span>
+          </div>
+        </div>
+        <div class="auth-buttons">
+          <a href="index.html"><button class="btn btn-login">Home</button></a>
+          <a href="register.html"><button class="btn btn-register">Open Account</button></a>
+        </div>
+      </div>
+    </div>
+    <nav>
+      <div class="container mx-auto px-6 relative">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="team.html">Our Team</a></li>
+          <li><a href="webtrader.html">Trading</a></li>
+          <li><a href="market.html">Market Analysis</a></li>
+          <li><a href="courses.html">Education</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="mobile-menu">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+  </header>
+
+  <!-- Hero Section - Now properly positioned below navbar -->
+  <section class="hero-section relative h-72 flex items-center justify-center text-center overflow-hidden">
+    <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover z-0">
+      <source src="./cryptobg.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <div class="absolute inset-0 bg-black/70 z-10"></div>
+    <div class="relative z-20">
+      <h2 class="text-4xl font-bold text-white">Company Overview</h2>
+      <p class="text-gray-300 mt-3 text-sm">Trusted Partner in Global CFD & Forex Trading</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-6 py-16 space-y-20">
+
+    <!-- About Section -->
+    <section>
+      <h3 class="section-title text-2xl mb-6">About London Investment Markets Limited</h3>
+      <p class="mb-4">
+        <strong>London Investment Markets Limited (LIM)</strong> is a globally recognized financial services provider,
+        offering access to over <strong>1000+ trading instruments</strong> across Forex, Commodities, Indices, Stocks,
+        and Cryptocurrencies. Headquartered in London, LIM is built on a foundation of trust, transparency, and technology —
+        empowering traders to participate in global markets with confidence.
+      </p>
+      <p>
+        With deep liquidity, low latency, and competitive spreads, LIM delivers institutional-grade trading
+        conditions for both retail and professional clients. Our mission is to make global trading accessible,
+        fair, and transparent for everyone.
+      </p>
+    </section>
+
+    <!-- Vision & Mission -->
+    <section class="grid md:grid-cols-2 gap-10">
+      <div>
+        <h3 class="section-title text-2xl mb-6">Our Vision</h3>
+        <p>
+          To be a world-leading CFD and Forex broker recognized for innovation, client trust,
+          and technology-driven financial services — bridging the gap between traders and global financial markets.
+        </p>
+      </div>
+      <div>
+        <h3 class="section-title text-2xl mb-6">Our Mission</h3>
+        <p>
+          Our mission is to empower individuals and institutions through seamless market access,
+          reliable trading infrastructure, and unmatched client support, enabling smarter investment decisions.
+        </p>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section>
+      <h3 class="section-title text-2xl mb-6">Why Choose London Investment Markets?</h3>
+      <ul class="list-disc pl-6">
+        <li>Regulated & Secure Trading Environment</li>
+        <li>Access to 1000+ Global Markets (Forex, Indices, Commodities, Crypto)</li>
+        <li>Ultra-Fast Execution with Low Latency</li>
+        <li>Institutional-Grade Liquidity</li>
+        <li>Dedicated Account Managers</li>
+        <li>24/5 Multilingual Support</li>
+        <li>Multiple Account Types (Live, Demo, Islamic)</li>
+        <li>Seamless Deposit & Withdrawal Experience</li>
+      </ul>
+    </section>
+
+    <!-- Leadership Section -->
+    <section>
+      <h3 class="section-title text-2xl mb-6">Leadership & Governance</h3>
+      <p>
+        London Investment Markets Limited is led by a team of financial professionals and technology experts
+        with decades of combined experience in global markets, risk management, and fintech innovation.
+        We believe in strong governance, ethical business practices, and transparency in every client interaction.
+      </p>
+    </section>
+
+    <!-- Compliance & Regulation -->
+    <section>
+      <h3 class="section-title text-2xl mb-6">Regulation & Compliance</h3>
+      <p>
+        As a responsible financial services firm, LIM adheres to strict compliance and regulatory standards.
+        Our clients benefit from segregated client funds, advanced encryption, and ongoing risk management oversight.
+        We operate with the highest level of integrity and accountability.
+      </p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-black border-t border-gray-800 py-6 text-center text-gray-400 text-sm">
+    <p>© 2025 London Investment Markets Limited. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    document.querySelector('.mobile-menu').addEventListener('click', function() {
+      document.querySelector('.nav-links').classList.toggle('active');
+    });
+    
+    // Highlight current page in navigation
+    document.addEventListener('DOMContentLoaded', function() {
+      const currentPage = window.location.pathname.split('/').pop();
+      const navLinks = document.querySelectorAll('.nav-links a');
+      
+      navLinks.forEach(link => {
+        if (link.getAttribute('href') === currentPage) {
+          link.classList.add('active');
+        }
+      });
+    });
+    
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', function(event) {
+      const navLinks = document.querySelector('.nav-links');
+      const mobileMenu = document.querySelector('.mobile-menu');
+      
+      if (!navLinks.contains(event.target) && !mobileMenu.contains(event.target) && navLinks.classList.contains('active')) {
+        navLinks.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>

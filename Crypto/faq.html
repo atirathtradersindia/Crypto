@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FAQ | London Investment Markets Limited</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a3a8f;
+            --secondary: #00a3e0;
+            --accent: #ff6b00;
+            --dark: #121a36;
+            --light: #f5f7fa;
+            --gray: #6c757d;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            width: 100%;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: clamp(20px, 5vw, 24px);
+            color: var(--primary);
+            margin-left: 10px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 15px;
+            font-size: clamp(12px, 3vw, 14px);
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: clamp(12px, 3vw, 14px);
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-register {
+            background: var(--primary);
+            border: 1px solid var(--primary);
+            color: white;
+        }
+
+        .btn-login:hover {
+            background: rgba(26, 58, 143, 0.1);
+        }
+
+        .btn-register:hover {
+            background: #152b6e;
+        }
+
+        nav {
+            background-color: var(--primary);
+            width: 100%;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 15px;
+            display: block;
+            transition: background 0.3s;
+            font-size: clamp(12px, 3vw, 14px);
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .dropdown {
+            position: absolute;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            min-width: 180px;
+            display: none;
+            z-index: 10;
+        }
+
+        .dropdown a {
+            color: var(--dark);
+            padding: 10px 15px;
+        }
+
+        .nav-links li:hover .dropdown {
+            display: block;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* FAQ Section Styles - UPDATED */
+        .faq-section {
+            padding: 40px 0; /* Reduced from 80px to 40px */
+            background: white;
+            width: 100%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px; /* Reduced from 50px to 30px */
+        }
+
+        .section-title h1 {
+            font-size: clamp(28px, 6vw, 42px);
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: clamp(14px, 3.5vw, 18px);
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--light);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        .faq-question {
+            padding: 18px 20px; /* Slightly reduced padding */
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: clamp(16px, 3.5vw, 18px);
+            color: var(--primary);
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: rgba(26, 58, 143, 0.05);
+        }
+
+        .faq-question i {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            color: var(--dark);
+            font-size: clamp(14px, 3vw, 16px);
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 20px 20px; /* Reduced bottom padding */
+            max-height: 500px;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0 20px; /* Reduced top padding from 50px to 40px */
+            width: 100%;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .footer-col h3 {
+            font-size: clamp(16px, 3.5vw, 18px);
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: clamp(12px, 3vw, 14px);
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            font-size: clamp(12px, 3vw, 13px);
+            width: 100%;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .header-top {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 10px 0;
+            }
+            .contact-info {
+                margin: 10px 0;
+                justify-content: center;
+                width: 100%;
+            }
+            .auth-buttons {
+                justify-content: center;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--primary);
+                width: 100%;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                width: 100%;
+            }
+
+            .nav-links a {
+                padding: 15px;
+                text-align: center;
+            }
+
+            .dropdown {
+                position: static;
+                box-shadow: none;
+                background: rgba(255, 255, 255, 0.1);
+                width: 100%;
+            }
+
+            .mobile-menu {
+                display: block;
+                position: absolute;
+                right: 15px;
+                top: 20px;
+            }
+
+            .faq-section {
+                padding: 30px 0; /* Reduced from 60px to 30px */
+            }
+
+            .faq-question {
+                padding: 16px 18px; /* Further reduced padding for mobile */
+            }
+
+            .faq-answer {
+                padding: 0 18px;
+            }
+
+            .faq-item.active .faq-answer {
+                padding: 0 18px 18px; /* Further reduced padding for mobile */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+            .logo h1 {
+                font-size: clamp(18px, 4.5vw, 20px);
+            }
+            .btn {
+                padding: 6px 12px;
+                font-size: clamp(11px, 3vw, 12px);
+            }
+            .faq-question {
+                padding: 15px;
+                font-size: 16px;
+            }
+            .faq-answer {
+                padding: 0 15px;
+                font-size: 14px;
+            }
+            .faq-item.active .faq-answer {
+                padding: 0 15px 15px;
+            }
+            .section-title {
+                margin-bottom: 20px; /* Further reduced for mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <i class="fas fa-landmark fa-2x" style="color: var(--primary);"></i>
+                    <h1>London <span>Investment</span> Markets</h1>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+44 20 7123 4567</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>support@limarketsltd.com</span>
+                    </div>
+                </div>
+                <div class="auth-buttons">
+                    <a href="login.html"><button class="btn btn-login">Login</button></a>
+                    <a href="register.html"><button class="btn btn-register">Open Account</button></a>
+                </div>
+            </div>
+        </div>
+        <nav>
+            <div class="container">
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">About</a>
+                        <div class="dropdown">
+                            <a href="overview.html">Overview</a>
+                            <a href="team.html">Our Team</a>
+                            <a href="global.html">Global Presence</a>
+                        </div>
+                    </li>
+                    <li><a href="#">Partners</a>
+                        <div class="dropdown">
+                            <a href="localpartner.html">Local Partners</a>
+                            <a href="globalpartner.html">Global Partners</a>
+                            <a href="partner.html">Become a Partner</a>
+                        </div>
+                    </li>
+                    <li><a href="#">Trading</a>
+                        <div class="dropdown">
+                            <a href="forex.html">Forex</a>
+                            <a href="cryptocurrency.html">Cryptocurrency</a>
+                            <a href="#">Commodities</a>
+                            <a href="#">Shares</a>
+                        </div>
+                    </li>
+                    <li><a href="#">Platforms</a>
+                        <div class="dropdown">
+                            <a href="webtrader.html">Web Trader</a>
+                            <a href="#">Mobile App</a>
+                        </div>
+                    </li>
+                    <li><a href="#">Education</a>
+                        <div class="dropdown">
+                            <a href="courses.html">Trading Courses</a>
+                            <a href="webinar.html">Webinars</a>
+                            <a href="market.html">Market Analysis</a>
+                        </div>
+                    </li>
+                    <li><a href="#">Support</a>
+                        <div class="dropdown">
+                            <a href="faq.html">FAQ's</a>
+                            <a href="#">Legal Support</a>
+                        </div>
+                    </li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-title">
+                <h1>Frequently Asked Questions</h1>
+                <p>Find answers to common questions about our trading platform and services</p>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What makes your trading platform different?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Our AI models are proprietary, deep learning networks trained on decades of cross-asset data, not just standard price metrics. They use pattern recognition to identify market manipulation and novel correlations across Forex, Indices, and Commodities.
+                        
+                        In addition, the firm is managed by former UK Heads of Compliance and English qualified lawyers who implement the highest levels of risk management.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Is my capital safe when using the platform?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        London Investment Markets operates segregated client accounts; we do not co-mingle client funds with funds of the firm.
+                        
+                        Your capital remains secure.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Where can I find the Terms and Privacy details?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        The full legal documents (Terms of Service and Privacy Policy) are available in the dedicated <strong>Terms & Privacy</strong> section of the website.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What trading instruments do you offer?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        We offer a wide range of trading instruments including Forex pairs, Indices, Commodities, Shares, and Cryptocurrencies. Our platform provides access to 1000+ trading instruments with competitive spreads and fast execution.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What account types are available?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        We offer three main account types: Standard ($100 minimum deposit), Pro ($5,000 minimum deposit), and Islamic ($500 minimum deposit). Each account type is designed to suit different trading styles and experience levels.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How can I contact customer support?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        You can contact our customer support team via phone at +44 20 7123 4567, email at support@limarketsltd.com, or through the contact form on our website. Our support team is available 24/5 to assist you with any queries.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Do you offer educational resources for traders?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, we provide comprehensive educational resources including trading courses, webinars, and market analysis. Our education center is designed to enhance your trading knowledge and skills regardless of your experience level.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What platforms can I use for trading?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        We offer multiple trading platforms including our Web Trader, Mobile App, and Desktop applications. All platforms provide advanced charting tools, real-time market data, and fast execution speeds.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>London Investment Markets</h3>
+                    <p>Your trusted partner in CFD trading. Regulated and committed to providing the best trading experience.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Trading</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Forex Trading</a></li>
+                        <li><a href="#">Indices Trading</a></li>
+                        <li><a href="#">Commodities</a></li>
+                        <li><a href="#">Shares CFD</a></li>
+                        <li><a href="#">Cryptocurrencies</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Platforms</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Web Trader</a></li>
+                        <li><a href="#">Mobile App</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Regulation</a></li>
+                        <li><a href="index.html#contact">Contact Us</a></li>
+                        <li><a href="faq.html">FAQ's</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Risk Warning: Trading CFDs on leverage carries a high level of risk and may not be suitable for all investors. You could lose more than your initial deposit. You should not trade unless you understand the true extent of your exposure to the risk of loss. If you are at all unsure of the risks involved, please seek independent financial advice.</p>
+                <p style="margin-top: 15px;">© 2025 London Investment Markets Limited. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== MOBILE MENU =====
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // ===== FAQ TOGGLE FUNCTIONALITY =====
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                faqItem.classList.toggle('active');
+                
+                // Close other FAQ items when one is opened
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    if (item !== faqItem && item.classList.contains('active')) {
+                        item.classList.remove('active');
+                    }
+                });
+            });
+        });
+
+        // ===== SMOOTH SCROLL FOR NAVIGATION =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu if open
+                    document.querySelector('.nav-links').classList.remove('active');
+                    
+                    // Smooth scroll to target
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trading Courses | London Investment Markets Limited</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #1a3a8f;
+      --secondary: #00a3e0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #0f172a;
+      color: #e5e7eb;
+      overflow-x: hidden;
+    }
+
+    .section-title {
+      position: relative;
+      display: inline-block;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .section-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 50%;
+      height: 3px;
+      background: #0070f3;
+    }
+
+    #enrollModal {
+      display: none;
+    }
+
+    #enrollModal.active {
+      display: flex;
+    }
+
+    .logo h1 {
+      font-size: clamp(20px, 5vw, 24px);
+      color: var(--primary);
+      margin-left: 10px;
+      font-weight: 600;
+    }
+
+    /* Nav Toggle Styles */
+    .mobile-menu {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: #ffffff;
+      padding: 8px;
+      background-color: rgba(26, 58, 143, 0.9);
+      border-radius: 4px;
+      z-index: 1002; /* Higher z-index for button */
+    }
+
+    nav {
+      position: relative;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links li {
+      margin-left: 15px;
+    }
+
+    .nav-links a {
+      color: #333;
+      text-decoration: none;
+      padding: 5px 10px;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #0070f3;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 10px;
+      }
+      header .flex {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .mobile-menu {
+        display: block;
+        position: absolute;
+        right: 15px;
+        top: 15px;
+      }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        padding: 20px 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        z-index: 1001; /* Above video and overlay */
+      }
+      .nav-links.active {
+        display: flex;
+        background-color: var(--primary) !important; /* Forced blue background */
+        color: #ffffff !important; /* Forced white text */
+      }
+      .nav-links.active a {
+        color: #ffffff !important; /* Forced white links */
+      }
+      .nav-links.active a:hover {
+        color: #d0e0ff !important; /* Light blue hover */
+      }
+      .nav-links li {
+        margin: 15px 0;
+        width: 100%;
+        text-align: center;
+      }
+      .nav-links a {
+        display: block;
+        padding: 12px;
+        font-size: 18px;
+      }
+      .hero h2 {
+        font-size: clamp(24px, 6vw, 36px);
+      }
+      .hero p {
+        font-size: clamp(14px, 4vw, 18px);
+      }
+      .hero button {
+        padding: 8px 20px;
+        font-size: clamp(12px, 3.5vw, 16px);
+      }
+      .courses-grid {
+        grid-template-columns: 1fr;
+      }
+      #enrollModal .max-w-md {
+        width: 90%;
+      }
+      #enrollModal input,
+      #enrollModal select {
+        font-size: clamp(12px, 3vw, 14px);
+      }
+      .cta h3 {
+        font-size: clamp(20px, 5vw, 28px);
+      }
+      .cta p {
+        font-size: clamp(12px, 3vw, 16px);
+      }
+      .cta a {
+        padding: 8px 20px;
+        font-size: clamp(12px, 3vw, 16px);
+      }
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .container {
+        padding: 0 20px;
+      }
+      .courses-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      header nav a {
+        margin: 0 5px;
+      }
+      #enrollModal .max-w-md {
+        width: 80%;
+      }
+    }
+
+    @media (min-width: 1025px) {
+      .courses-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="bg-white border-b border-gray-200 py-4">
+    <div class="container mx-auto flex items-center justify-between px-6 max-w-full">
+      <div class="flex items-center space-x-3 logo">
+        <i class="fas fa-landmark fa-2x" style="color: var(--primary);"></i>
+        <h1>
+          <span style="color: var(--primary);">London</span>
+          <span style="color: var(--secondary);">Investment Markets</span>
+          <span style="color: var(--primary);">Limited</span>
+        </h1>
+      </div>
+      <div class="flex items-center">
+        <i class="fas fa-bars mobile-menu"></i>
+        <nav class="ml-4">
+          <ul class="nav-links">
+            <li><a href="index.html" class="text-gray-600 hover:text-blue-500">Home</a></li>
+            <li><a href="overview.html" class="text-gray-600 hover:text-blue-500">Overview</a></li>
+            <li><a href="forex.html" class="text-gray-600 hover:text-blue-500">Forex</a></li>
+            <li><a href="crypto.html" class="text-gray-600 hover:text-blue-500">Crypto</a></li>
+            <li><a href="courses.html" class="text-blue-500 font-semibold">Courses</a></li>
+            <li><a href="contact.html" class="text-gray-600 hover:text-blue-500">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section with Video -->
+  <section class="relative h-[500px] md:h-[700px] flex items-center justify-center text-center overflow-hidden">
+    <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover z-0">
+      <source src="./cryptobg1.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+    <div class="absolute inset-0 bg-black/70 z-10"></div>
+    <div class="relative z-20 px-4">
+      <h2 class="text-4xl md:text-5xl font-bold text-white">Learn to Trade Like a Professional</h2>
+      <p class="text-gray-300 mt-3 text-lg md:text-xl max-w-2xl mx-auto">
+        Join our expert-led trading courses and master Forex, Crypto, and CFD markets.
+      </p>
+      <button id="enrollButton"
+        class="mt-6 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full font-semibold transition">
+        Enroll Now
+      </button>
+    </div>
+  </section>
+
+  <!-- Enrollment Modal -->
+  <div id="enrollModal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 px-4">
+    <div class="bg-gray-900 rounded-2xl p-8 max-w-md w-full border border-gray-700 shadow-lg">
+      <h3 class="text-2xl font-semibold text-white mb-6">Enroll in a Course</h3>
+      <form id="enrollForm">
+        <div class="mb-4">
+          <label for="fullName" class="block text-sm font-medium text-gray-300">Full Name</label>
+          <input type="text" id="fullName" name="fullName"
+            class="mt-1 w-full px-4 py-2 bg-gray-800 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            required>
+        </div>
+        <div class="mb-4">
+          <label for="email" class="block text-sm font-medium text-gray-300">Email Address</label>
+          <input type="email" id="email" name="email"
+            class="mt-1 w-full px-4 py-2 bg-gray-800 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            required>
+        </div>
+        <div class="mb-6">
+          <label for="course" class="block text-sm font-medium text-gray-300">Select Course</label>
+          <select id="course" name="course"
+            class="mt-1 w-full px-4 py-2 bg-gray-800 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            required>
+            <option value="" disabled selected>Select a course</option>
+            <option value="forex">Forex Trading Mastery</option>
+            <option value="crypto">Crypto Trading Fundamentals</option>
+            <option value="commodities">Commodities & Indices</option>
+            <option value="risk">Risk Management Strategies</option>
+            <option value="technical">Technical Analysis & Charting</option>
+            <option value="pro">Professional Trader Program</option>
+          </select>
+        </div>
+        <div class="flex justify-end space-x-4">
+          <button type="button" id="closeModal"
+            class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg font-semibold transition">Cancel</button>
+          <button type="submit"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold transition">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Courses Section -->
+  <main class="container mx-auto px-6 py-16 max-w-full">
+    <h3 class="section-title text-2xl mb-8">Available Trading Courses</h3>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10 courses-grid">
+      <!-- Forex Trading -->
+      <div class="bg-gray-900 rounded-2xl p-6 shadow-lg border border-gray-700 hover:shadow-blue-500/30 transition">
+        <img src="https://crowdfunding-platforms.com/wp-content/uploads/2021/07/forex-trading-course.jpeg"
+          alt="Forex Course" class="rounded-lg mb-4 h-40 w-full object-cover">
+        <h4 class="text-xl font-semibold mb-2 text-blue-400">Forex Trading Mastery</h4>
+        <p class="text-gray-300 text-sm mb-4">
+          Understand the Forex market, price action, technical indicators, and trading psychology.
+        </p>
+        <a href="#" class="text-blue-400 font-semibold hover:underline">Learn More →</a>
+      </div>
+
+      <!-- Crypto Trading -->
+      <div class="bg-gray-900 rounded-2xl p-6 shadow-lg border border-gray-700 hover:shadow-blue-500/30 transition">
+        <img src="https://d15shllkswkct0.cloudfront.net/wp-content/blogs.dir/1/files/2025/01/cryptotrading.png"
+          alt="Crypto Course" class="rounded-lg mb-4 h-40 w-full object-cover">
+        <h4 class="text-xl font-semibold mb-2 text-blue-400">Crypto Trading Fundamentals</h4>
+        <p class="text-gray-300 text-sm mb-4">
+          Learn blockchain basics, crypto CFD trading, volatility management, and chart analysis.
+        </p>
+        <a href="#" class="text-blue-400 font-semibold hover:underline">Learn More →</a>
+      </div>
+
+      <!-- Commodities -->
+      <div class="bg-gray-900 rounded-2xl p-6 shadow-lg border border-gray-700 hover:shadow-blue-500/30 transition">
+        <img src="https://fxmedia.s3.amazonaws.com/articles/how_to_trade_commodities.jpg" alt="Commodities Course"
+          class="rounded-lg mb-4 h-40 w-full object-cover">
+        <h4 class="text-xl font-semibold mb-2 text-blue-400">Commodities & Indices</h4>
+        <p class="text-gray-300 text-sm mb-4">
+          Trade gold, crude oil, and indices using advanced strategies and market trend analysis.
+        </p>
+        <a href="#" class="text-blue-400 font-semibold hover:underline">Learn More →</a>
+      </div>
+
+      <!-- Risk Management -->
+      <div class="bg-gray-900 rounded-2xl p-6 shadow-lg border border-gray-700 hover:shadow-blue-500/30 transition">
+        <img src="https://s3.tradingview.com/2/20ywMQSe_big.png" alt="Risk Management"
+          class="rounded-lg mb-4 h-40 w-full object-cover">
+        <h4 class="text-xl font-semibold mb-2 text-blue-400">Risk Management Strategies</h4>
+        <p class="text-gray-300 text-sm mb-4">
+          Learn to control losses, use stop-loss orders, and build strong risk-to-reward ratios.
+        </p>
+        <a href="#" class="text-blue-400 font-semibold hover:underline">Learn More →</a>
+      </div>
+
+      <!-- Technical Analysis -->
+      <div class="bg-gray-900 rounded-2xl p-6 shadow-lg border border-gray-700 hover:shadow-blue-500/30 transition">
+        <img src="https://tradingbrokers.com/wp-content/uploads/2023/06/StockCharts.png" alt="Technical Analysis"
+          class="rounded-lg mb-4 h-40 w-full object-cover">
+        <h4 class="text-xl font-semibold mb-2 text-blue-400">Technical Analysis & Charting</h4>
+        <p class="text-gray-300 text-sm mb-4">
+          Understand candlestick patterns, trendlines, Fibonacci levels, and market signals.
+        </p>
+        <a href="#" class="text-blue-400 font-semibold hover:underline">Learn More →</a>
+      </div>
+
+      <!-- Professional Trader Program -->
+      <div class="bg-gray-900 rounded-2xl p-6 shadow-lg border border-gray-700 hover:shadow-blue-500/30 transition">
+        <img src="https://www.forextime.com/s3-static/2022-11/experienced-trader-banner_desktop.jpg"
+          alt="Pro Trader Program" class="rounded-lg mb-4 h-40 w-full object-cover">
+        <h4 class="text-xl font-semibold mb-2 text-blue-400">Professional Trader Program</h4>
+        <p class="text-gray-300 text-sm mb-4">
+          A complete trading education path — from beginner to expert — with live mentorship.
+        </p>
+        <a href="#" class="text-blue-400 font-semibold hover:underline">Learn More →</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- CTA Section -->
+  <section class="bg-gradient-to-r from-blue-600 to-indigo-700 py-12 text-center cta">
+    <h3 class="text-3xl font-bold text-white mb-3">Ready to Master the Markets?</h3>
+    <p class="text-gray-200 mb-6">Start your trading journey today with expert guidance and structured learning.</p>
+    <a href="register.html"
+      class="bg-white text-blue-700 font-semibold px-6 py-3 rounded-full hover:bg-gray-200 transition">
+      Open a Free Account
+    </a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black border-t border-gray-800 py-6 text-center text-gray-400 text-sm">
+    <p>© 2025 London Investment Markets Limited. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const mobileMenu = document.querySelector('.mobile-menu');
+      const navLinks = document.querySelector('.nav-links');
+      const enrollButton = document.getElementById('enrollButton');
+      const enrollModal = document.getElementById('enrollModal');
+      const closeModal = document.getElementById('closeModal');
+      const enrollForm = document.getElementById('enrollForm');
+
+      if (mobileMenu && navLinks) {
+        mobileMenu.addEventListener('click', () => {
+          navLinks.classList.toggle('active');
+        });
+      }
+
+      if (enrollButton && enrollModal && closeModal && enrollForm) {
+        enrollButton.addEventListener('click', () => {
+          enrollModal.classList.add('active');
+        });
+
+        closeModal.addEventListener('click', () => {
+          enrollModal.classList.remove('active');
+        });
+
+        enrollModal.addEventListener('click', (e) => {
+          if (e.target === enrollModal) {
+            enrollModal.classList.remove('active');
+          }
+        });
+
+        enrollForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          alert('Enrollment submitted! We will contact you soon.');
+          enrollModal.classList.remove('active');
+          enrollForm.reset();
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>

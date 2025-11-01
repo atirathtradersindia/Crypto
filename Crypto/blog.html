@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Blog | London Investment Markets Limited</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a3a8f;
+            --secondary: #00a3e0;
+            --accent: #ff6b00;
+            --dark: #121a36;
+            --light: #f5f7fa;
+            --gray: #6c757d;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            width: 100%;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: clamp(20px, 5vw, 24px);
+            color: var(--primary);
+            margin-left: 10px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 15px;
+            font-size: clamp(12px, 3vw, 14px);
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: clamp(12px, 3vw, 14px);
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-register {
+            background: var(--primary);
+            border: 1px solid var(--primary);
+            color: white;
+        }
+
+        .btn-login:hover {
+            background: rgba(26, 58, 143, 0.1);
+        }
+
+        .btn-register:hover {
+            background: #152b6e;
+        }
+
+        nav {
+            background-color: var(--primary);
+            width: 100%;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 15px;
+            display: block;
+            transition: background 0.3s;
+            font-size: clamp(12px, 3vw, 14px);
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .dropdown {
+            position: absolute;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            min-width: 180px;
+            display: none;
+            z-index: 10;
+        }
+
+        .dropdown a {
+            color: var(--dark);
+            padding: 10px 15px;
+        }
+
+        .nav-links li:hover .dropdown {
+            display: block;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Blog Section Styles */
+        .blog-section {
+            padding: 60px 0;
+            background: white;
+            width: 100%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h1 {
+            font-size: clamp(28px, 6vw, 42px);
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: clamp(14px, 3.5vw, 18px);
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .blog-card {
+            background: var(--light);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .blog-image {
+            height: 200px;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .blog-content {
+            padding: 20px;
+        }
+
+        .blog-category {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .blog-title {
+            font-size: clamp(18px, 4vw, 20px);
+            color: var(--primary);
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .blog-excerpt {
+            color: var(--gray);
+            font-size: clamp(14px, 3vw, 16px);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--gray);
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .read-more {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .read-more:hover {
+            color: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+            width: 100%;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .footer-col h3 {
+            font-size: clamp(16px, 3.5vw, 18px);
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: clamp(12px, 3vw, 14px);
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            font-size: clamp(12px, 3vw, 13px);
+            width: 100%;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .header-top {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 10px 0;
+            }
+            .contact-info {
+                margin: 10px 0;
+                justify-content: center;
+                width: 100%;
+            }
+            .auth-buttons {
+                justify-content: center;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--primary);
+                width: 100%;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                width: 100%;
+            }
+
+            .nav-links a {
+                padding: 15px;
+                text-align: center;
+            }
+
+            .dropdown {
+                position: static;
+                box-shadow: none;
+                background: rgba(255, 255, 255, 0.1);
+                width: 100%;
+            }
+
+            .mobile-menu {
+                display: block;
+                position: absolute;
+                right: 15px;
+                top: 20px;
+            }
+
+            .blog-section {
+                padding: 40px 0;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+            .logo h1 {
+                font-size: clamp(18px, 4.5vw, 20px);
+            }
+            .btn {
+                padding: 6px 12px;
+                font-size: clamp(11px, 3vw, 12px);
+            }
+            .blog-content {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <i class="fas fa-landmark fa-2x" style="color: var(--primary);"></i>
+                    <h1>London <span>Investment</span> Markets</h1>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+44 20 7123 4567</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>support@limarketsltd.com</span>
+                    </div>
+                </div>
+                <div class="auth-buttons">
+                    <a href="login.html"><button class="btn btn-login">Login</button></a>
+                    <a href="register.html"><button class="btn btn-register">Open Account</button></a>
+                </div>
+            </div>
+        </div>
+        <nav>
+            <div class="container">
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">About</a>
+                        <div class="dropdown">
+                            <a href="overview.html">Overview</a>
+                            <a href="team.html">Our Team</a>
+                            <a href="global.html">Global Presence</a>
+                        </div>
+                    </li>
+                    <li><a href="#">Partners</a>
+                        <div class="dropdown">
+                            <a href="localpartner.html">Local Partners</a>
+                            <a href="globalpartner.html">Global Partners</a>
+                            <a href="partner.html">Become a Partner</a>
+                        </div>
+                    </li>
+                    <li><a href="#">Trading</a>
+                        <div class="dropdown">
+                            <a href="forex.html">Forex</a>
+                            <a href="cryptocurrency.html">Cryptocurrency</a>
+                            <a href="#">Commodities</a>
+                            <a href="#">Shares</a>
+                        </div>
+                    </li>
+                    <li><a href="#">Platforms</a>
+                        <div class="dropdown">
+                            <a href="webtrader.html">Web Trader</a>
+                            <a href="#">Mobile App</a>
+                        </div>
+                    </li>
+                    <li><a href="#">Education</a>
+                        <div class="dropdown">
+                            <a href="courses.html">Trading Courses</a>
+                            <a href="webinar.html">Webinars</a>
+                            <a href="market.html">Market Analysis</a>
+                        </div>
+                    </li>
+                    <li><a href="#">Support</a>
+                        <div class="dropdown">
+                            <a href="faq.html">FAQ's</a>
+                            <a href="legal_support.html">Legal Support</a>
+                        </div>
+                    </li>
+                    <!-- BLOG LINK ADDED HERE -->
+                    <li><a href="blog.html" class="active">Blog</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Blog Section -->
+    <section class="blog-section">
+        <div class="container">
+            <div class="section-title">
+                <h1>Market Insights & Trading Blog</h1>
+                <p>Stay updated with the latest market analysis, trading strategies, and financial news</p>
+            </div>
+            <div class="blog-grid">
+                <!-- Blog Post 1 -->
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">CFD Trading</span>
+                        <h3 class="blog-title">Understanding CFD Trading: A Comprehensive Guide for Beginners</h3>
+                        <p class="blog-excerpt">Learn the fundamentals of CFD trading, including how it works, the risks involved, and strategies for successful trading in various markets.</p>
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> Oct 15, 2025</span>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Post 2 -->
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">Cryptocurrency</span>
+                        <h3 class="blog-title">Bitcoin Halving 2025: What to Expect and How to Prepare</h3>
+                        <p class="blog-excerpt">Explore the potential impact of the upcoming Bitcoin halving event on cryptocurrency markets and discover trading strategies to capitalize on volatility.</p>
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> Oct 10, 2025</span>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Post 3 -->
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">Forex</span>
+                        <h3 class="blog-title">Forex Market Analysis: Major Currency Pairs Outlook for Q4 2025</h3>
+                        <p class="blog-excerpt">Get insights into the current trends affecting major currency pairs and learn how economic indicators influence forex market movements.</p>
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> Oct 5, 2025</span>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Post 4 -->
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-oil-well"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">Commodities</span>
+                        <h3 class="blog-title">Gold and Oil Price Forecast: Geopolitical Factors Driving Commodity Markets</h3>
+                        <p class="blog-excerpt">Analyze the key factors influencing gold and oil prices, including geopolitical tensions, supply dynamics, and inflation expectations.</p>
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> Sep 28, 2025</span>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Post 5 -->
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">Trading Strategies</span>
+                        <h3 class="blog-title">Risk Management in CFD Trading: Protecting Your Capital</h3>
+                        <p class="blog-excerpt">Discover essential risk management techniques that every trader should implement to protect their investment and maximize long-term success.</p>
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> Sep 22, 2025</span>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Post 6 -->
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">Platform Guide</span>
+                        <h3 class="blog-title">Mastering Our Web Trader Platform: Advanced Features Explained</h3>
+                        <p class="blog-excerpt">Learn how to utilize advanced features of our trading platform, including custom indicators, automated trading, and real-time market alerts.</p>
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> Sep 15, 2025</span>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>London Investment Markets</h3>
+                    <p>Your trusted partner in CFD trading. Regulated and committed to providing the best trading experience.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Trading</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Forex Trading</a></li>
+                        <li><a href="#">Indices Trading</a></li>
+                        <li><a href="#">Commodities</a></li>
+                        <li><a href="#">Shares CFD</a></li>
+                        <li><a href="#">Cryptocurrencies</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Platforms</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Web Trader</a></li>
+                        <li><a href="#">Mobile App</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Regulation</a></li>
+                        <li><a href="index.html#contact">Contact Us</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Risk Warning: Trading CFDs on leverage carries a high level of risk and may not be suitable for all investors. You could lose more than your initial deposit. You should not trade unless you understand the true extent of your exposure to the risk of loss. If you are at all unsure of the risks involved, please seek independent financial advice.</p>
+                <p style="margin-top: 15px;">© 2025 London Investment Markets Limited. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== MOBILE MENU =====
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

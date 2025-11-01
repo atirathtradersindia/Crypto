@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>London Investment Markets | Web Trader</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Base Styles */
+        * { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        :root {
+            --primary: #1a3a8f;
+            --secondary: #00a3e0;
+            --accent: #ff6b00;
+            --dark: #121a36;
+            --light: #f5f7fa;
+            --gray: #6c757d;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+        body { background-color: var(--light); color: var(--dark); line-height: 1.6; }
+        .container { width:100%; max-width:1200px; margin:0 auto; padding:0 20px; }
+        .section-title { text-align:center; margin-bottom:50px; }
+        .section-title h2 { font-size:36px; color:var(--primary); margin-bottom:10px; }
+        .section-title p { color:var(--gray); font-size:18px; }
+
+        /* Header Styles */
+        header { background:white; box-shadow:0 2px 10px rgba(0,0,0,0.1); position:sticky; top:0; z-index:100; }
+        .header-top { display:flex; justify-content:space-between; align-items:center; padding:15px 0; }
+        .logo { display:flex; align-items:center; }
+        .logo h1 { font-size:24px; color:var(--primary); margin-left:10px; }
+        .logo span { color:var(--secondary); }
+        .auth-buttons { display:flex; gap:15px; }
+        .btn { padding:10px 20px; border-radius:4px; font-weight:600; cursor:pointer; transition:all 0.3s ease; border:none; }
+        .btn-login { background:transparent; border:1px solid var(--primary); color:var(--primary); }
+        .btn-register { background:var(--primary); border:1px solid var(--primary); color:white; }
+        .btn-login:hover { background: rgba(26,58,143,0.1); }
+        .btn-register:hover { background:#152b6e; }
+        nav { background-color: var(--primary); }
+        .nav-links { display:flex; list-style:none; }
+        .nav-links li { position:relative; }
+        .nav-links a { color:white; text-decoration:none; padding:15px 20px; display:block; transition:background 0.3s; }
+        .nav-links a:hover { background-color: rgba(255,255,255,0.1); }
+        .dropdown { position:absolute; background:white; box-shadow:0 5px 15px rgba(0,0,0,0.1); min-width:200px; display:none; z-index:10; }
+        .dropdown a { color:var(--dark); }
+        .nav-links li:hover .dropdown { display:block; }
+        .mobile-menu { display:none; font-size:24px; cursor:pointer; color:white; }
+
+        /* Hero Section */
+        .hero { background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color:white; padding:80px 20px; text-align:center; }
+        .hero h2 { font-size:42px; margin-bottom:20px; }
+        .hero p { font-size:18px; max-width:700px; margin:0 auto 30px; }
+        .btn-hero { background:var(--accent); color:white; border:none; padding:15px 30px; font-size:18px; border-radius:4px; font-weight:600; cursor:pointer; transition:background 0.3s; }
+        .btn-hero:hover { background:#e55a00; }
+
+        /* WebTrader Section */
+        .webtrader { padding:80px 0; background:white; }
+        .webtrader-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:30px; margin-bottom:60px; }
+        .webtrader-card { background:var(--light); border-radius:8px; padding:30px; text-align:center; transition: transform 0.3s, box-shadow 0.3s; }
+        .webtrader-card:hover { transform: translateY(-5px); box-shadow:0 10px 20px rgba(0,0,0,0.1); }
+        .webtrader-card h3 { margin-bottom:15px; color:var(--primary); }
+        .webtrader-card p { color:var(--gray); }
+
+        /* Demo Trading Interface */
+        .demo-interface { background: var(--dark); color:white; padding:60px 0; border-radius:10px; margin-top:40px; }
+        .demo-container { display:grid; grid-template-columns: 2fr 1fr; gap:30px; }
+        .chart-container { background: #1e293b; border-radius:8px; padding:20px; height:400px; }
+        .trading-panel { background: #1e293b; border-radius:8px; padding:20px; }
+        .trading-panel h3 { margin-bottom:20px; color:var(--secondary); text-align:center; }
+        .form-group { margin-bottom:15px; }
+        .form-group label { display:block; margin-bottom:5px; color:#cbd5e1; }
+        .form-group select, .form-group input { width:100%; padding:10px; border-radius:4px; border:1px solid #334155; background:#0f172a; color:white; }
+        .trade-buttons { display:flex; gap:10px; margin-top:20px; }
+        .btn-buy { background:var(--success); color:white; flex:1; }
+        .btn-sell { background:var(--danger); color:white; flex:1; }
+        .btn-buy:hover { background:#0d9668; }
+        .btn-sell:hover { background:#dc2626; }
+        .account-info { background: #1e293b; border-radius:8px; padding:20px; margin-top:20px; }
+        .account-info h3 { margin-bottom:15px; color:var(--secondary); }
+        .balance { font-size:24px; font-weight:bold; color:var(--success); }
+
+        /* Market Data */
+        .market-data { margin-top:40px; }
+        .market-data h3 { margin-bottom:20px; color:var(--primary); }
+        .market-ticker { background: var(--dark); color:white; padding:15px; border-radius:8px; overflow:hidden; }
+        .ticker-content { display:flex; animation: ticker 30s linear infinite; }
+        .ticker-item { display:flex; align-items:center; margin-right:40px; white-space:nowrap; }
+        .ticker-symbol { font-weight:bold; margin-right:10px; }
+        .ticker-price { margin-right:5px; }
+        .positive { color:var(--success); }
+        .negative { color:var(--danger); }
+
+        /* Trading Tools */
+        .trading-tools { padding:60px 0; background:var(--light); }
+        .tools-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:30px; }
+        .tool-card { background:white; border-radius:8px; padding:30px; text-align:center; box-shadow:0 5px 15px rgba(0,0,0,0.05); transition:transform 0.3s; }
+        .tool-card:hover { transform: translateY(-5px); }
+        .tool-icon { font-size:40px; color:var(--primary); margin-bottom:20px; }
+        .tool-card h3 { margin-bottom:15px; color:var(--primary); }
+        .tool-card p { color:var(--gray); margin-bottom:20px; }
+        .btn-tool { background:var(--primary); color:white; padding:10px 20px; border-radius:4px; border:none; cursor:pointer; transition:background 0.3s; }
+        .btn-tool:hover { background:#152b6e; }
+
+        /* Footer */
+        footer { background: var(--dark); color:white; padding:60px 0 20px; }
+        .footer-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:40px; margin-bottom:40px; }
+        .footer-col h3 { font-size:18px; margin-bottom:20px; color:var(--secondary); }
+        .footer-links { list-style:none; }
+        .footer-links li { margin-bottom:12px; }
+        .footer-links a { color:#bbb; text-decoration:none; transition:color 0.3s; }
+        .footer-links a:hover { color:white; }
+        .social-links { display:flex; gap:15px; margin-top:20px; }
+        .social-links a { display:flex; align-items:center; justify-content:center; width:36px; height:36px; background: rgba(255,255,255,0.1); border-radius:50%; color:white; transition: background 0.3s; }
+        .social-links a:hover { background: var(--secondary); }
+        .footer-bottom { text-align:center; padding-top:20px; border-top:1px solid rgba(255,255,255,0.1); color:#bbb; font-size:14px; }
+
+        /* Responsive */
+        @media (max-width:1024px) {
+            .demo-container { grid-template-columns: 1fr; }
+        }
+        @media (max-width:768px) {
+            .nav-links { display:none; flex-direction:column; position:absolute; top:100%; left:0; right:0; background: var(--primary); }
+            .nav-links.active { display:flex; }
+            .mobile-menu { display:block; }
+            .hero h2 { font-size:32px; }
+            .header-top { flex-wrap:wrap; }
+            .auth-buttons { margin-top:15px; width:100%; justify-content:center; }
+        }
+
+        /* Animations */
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Modal Styles */
+        .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:1000; align-items:center; justify-content:center; }
+        .modal-content { background:white; border-radius:8px; padding:30px; width:90%; max-width:500px; position:relative; }
+        .close-modal { position:absolute; top:15px; right:20px; font-size:24px; cursor:pointer; color:var(--gray); }
+        .close-modal:hover { color:var(--dark); }
+        .modal h2 { margin-bottom:20px; color:var(--primary); }
+        .modal-form .form-group { margin-bottom:20px; }
+        .modal-form .btn { width:100%; margin-top:10px; }
+
+        /* Notification */
+        .notification { position:fixed; top:20px; right:20px; padding:15px 20px; border-radius:4px; color:white; z-index:1001; display:none; }
+        .notification.success { background:var(--success); }
+        .notification.error { background:var(--danger); }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <div class="container">
+        <div class="header-top">
+            <div class="logo">
+                <i class="fas fa-landmark fa-2x" style="color: var(--primary);"></i>
+                <h1>London <span>Investment Markets</span> Limited</h1>
+            </div>
+            <div class="auth-buttons">
+                <button class="btn btn-login" id="loginBtn">Login</button>
+                <button class="btn btn-register" id="registerBtn">Open Account</button>
+            </div>
+        </div>
+    </div>
+    <nav>
+        <div class="container">
+            <div class="mobile-menu"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="webtrader.html" class="active">Web Trader</a></li>
+                <li><a href="cryptocurrency.html">Trading</a></li>
+                <li><a href="courses.html">Education</a></li>
+                <li><a href="#contact">Support</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+    <h2>Advanced Web Trader Platform</h2>
+    <p>Access our powerful trading platform directly from your browser with no downloads required. Trade Forex, Stocks, Commodities and more.</p>
+    <a href="launch.html"><button class="btn-hero" id="launchBtn">Launch Web Trader</button></a>
+</section>
+
+<!-- WebTrader Features -->
+<section class="webtrader container">
+    <div class="section-title">
+        <h2>Web Trader Features</h2>
+        <p>Powerful trading tools directly in your browser</p>
+    </div>
+    <div class="webtrader-grid">
+        <div class="webtrader-card">
+            <h3>Advanced Charting</h3>
+            <p>Analyze markets with multiple chart types, technical indicators, and drawing tools.</p>
+        </div>
+        <div class="webtrader-card">
+            <h3>Real-Time Quotes</h3>
+            <p>Stay updated with live prices and market depth for all instruments.</p>
+        </div>
+        <div class="webtrader-card">
+            <h3>Multiple Order Types</h3>
+            <p>Use market, limit, stop, and trailing stop orders with ease.</p>
+        </div>
+        <div class="webtrader-card">
+            <h3>Responsive Interface</h3>
+            <p>Works perfectly on desktop, tablet, and mobile devices with smooth performance.</p>
+        </div>
+    </div>
+
+    <!-- Demo Trading Interface -->
+    <div class="demo-interface">
+        <div class="section-title" style="color:white;">
+            <h2>Try Our Demo Platform</h2>
+            <p>Experience our trading platform with virtual funds</p>
+        </div>
+        <div class="demo-container">
+            <div class="chart-container">
+                <canvas id="priceChart"></canvas>
+            </div>
+            <div class="trading-panel">
+                <h3>Trade EUR/USD</h3>
+                <div class="form-group">
+                    <label for="volume">Volume (Lots)</label>
+                    <input type="number" id="volume" min="0.01" max="10" step="0.01" value="0.1">
+                </div>
+                <div class="form-group">
+                    <label for="orderType">Order Type</label>
+                    <select id="orderType">
+                        <option value="market">Market</option>
+                        <option value="limit">Limit</option>
+                        <option value="stop">Stop</option>
+                    </select>
+                </div>
+                <div class="form-group" id="priceField" style="display:none;">
+                    <label for="price">Price</label>
+                    <input type="number" id="price" step="0.0001">
+                </div>
+                <div class="trade-buttons">
+                    <button class="btn btn-buy" id="buyBtn">BUY</button>
+                    <button class="btn btn-sell" id="sellBtn">SELL</button>
+                </div>
+                <div class="account-info">
+                    <h3>Account Info</h3>
+                    <p>Balance: <span class="balance" id="balance">$10,000.00</span></p>
+                    <p>Equity: <span id="equity">$10,000.00</span></p>
+                    <p>Open Positions: <span id="openPositions">0</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Market Data -->
+    <div class="market-data">
+        <h3>Live Market Prices</h3>
+        <div class="market-ticker">
+            <div class="ticker-content" id="tickerContent">
+                <!-- Ticker items will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Trading Tools -->
+<section class="trading-tools">
+    <div class="container">
+        <div class="section-title">
+            <h2>Trading Tools & Resources</h2>
+            <p>Enhance your trading with our powerful tools</p>
+        </div>
+        <div class="tools-grid">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <h3>Profit Calculator</h3>
+                <p>Calculate potential profits and losses before placing trades.</p>
+                <button class="btn-tool" id="calculatorBtn">Open Calculator</button>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Market Analysis</h3>
+                <p>Access daily market analysis and trading signals.</p>
+                <button class="btn-tool" id="analysisBtn">View Analysis</button>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h3>Trading Academy</h3>
+                <p>Learn trading strategies with our educational resources.</p>
+                <button class="btn-tool" id="academyBtn">Browse Courses</button>
+            </div>
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Mobile App</h3>
+                <p>Trade on the go with our mobile trading application.</p>
+                <button class="btn-tool" id="mobileBtn">Download App</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>London Investment Markets</h3>
+                <p>Your trusted partner in CFD trading. Regulated and committed to providing the best trading experience.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Trading</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Forex Trading</a></li>
+                    <li><a href="#">Indices Trading</a></li>
+                    <li><a href="#">Commodities</a></li>
+                    <li><a href="#">Shares CFD</a></li>
+                    <li><a href="#">Cryptocurrencies</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Platforms</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Web Trader</a></li>
+                    <li><a href="#">Mobile App</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Company</h3>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Regulation</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Risk Warning: Trading CFDs on leverage carries a high level of risk and may not be suitable for all investors.</p>
+            <p>© 2025 London Investment Markets Limited. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Login Modal -->
+<div class="modal" id="loginModal">
+    <div class="modal-content">
+        <span class="close-modal" id="closeLogin">&times;</span>
+        <h2>Login to Your Account</h2>
+        <form class="modal-form" id="loginForm">
+            <div class="form-group">
+                <label for="loginEmail">Email Address</label>
+                <input type="email" id="loginEmail" required>
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" required>
+            </div>
+            <button type="submit" class="btn btn-register">Login</button>
+        </form>
+    </div>
+</div>
+
+<!-- Register Modal -->
+<div class="modal" id="registerModal">
+    <div class="modal-content">
+        <span class="close-modal" id="closeRegister">&times;</span>
+        <h2>Open Trading Account</h2>
+        <form class="modal-form" id="registerForm">
+            <div class="form-group">
+                <label for="regName">Full Name</label>
+                <input type="text" id="regName" required>
+            </div>
+            <div class="form-group">
+                <label for="regEmail">Email Address</label>
+                <input type="email" id="regEmail" required>
+            </div>
+            <div class="form-group">
+                <label for="regPhone">Phone Number</label>
+                <input type="tel" id="regPhone" required>
+            </div>
+            <div class="form-group">
+                <label for="regPassword">Password</label>
+                <input type="password" id="regPassword" required>
+            </div>
+            <button type="submit" class="btn btn-register">Open Account</button>
+        </form>
+    </div>
+</div>
+
+<!-- Notification -->
+<div class="notification" id="notification"></div>
+
+<script>
+    // DOM Elements
+    const mobileMenu = document.querySelector('.mobile-menu');
+    const navLinks = document.querySelector('.nav-links');
+    const loginBtn = document.getElementById('loginBtn');
+    const registerBtn = document.getElementById('registerBtn');
+    const launchBtn = document.getElementById('launchBtn');
+    const loginModal = document.getElementById('loginModal');
+    const registerModal = document.getElementById('registerModal');
+    const closeLogin = document.getElementById('closeLogin');
+    const closeRegister = document.getElementById('closeRegister');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const notification = document.getElementById('notification');
+    const buyBtn = document.getElementById('buyBtn');
+    const sellBtn = document.getElementById('sellBtn');
+    const orderType = document.getElementById('orderType');
+    const priceField = document.getElementById('priceField');
+    const volumeInput = document.getElementById('volume');
+    const balanceElement = document.getElementById('balance');
+    const equityElement = document.getElementById('equity');
+    const openPositionsElement = document.getElementById('openPositions');
+    const calculatorBtn = document.getElementById('calculatorBtn');
+    const analysisBtn = document.getElementById('analysisBtn');
+    const academyBtn = document.getElementById('academyBtn');
+    const mobileBtn = document.getElementById('mobileBtn');
+
+    // Trading State
+    let balance = 10000;
+    let equity = 10000;
+    let openPositions = 0;
+    let currentPrice = 1.0850;
+    let chart;
+
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', function() {
+        initChart();
+        initTicker();
+        updateAccountInfo();
+        
+        // Set up event listeners
+        setupEventListeners();
+    });
+
+    // Set up all event listeners
+    function setupEventListeners() {
+        // Mobile menu toggle
+        mobileMenu.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+        });
+
+        // Modal controls
+        loginBtn.addEventListener('click', () => loginModal.style.display = 'flex');
+        registerBtn.addEventListener('click', () => registerModal.style.display = 'flex');
+        closeLogin.addEventListener('click', () => loginModal.style.display = 'none');
+        closeRegister.addEventListener('click', () => registerModal.style.display = 'none');
+        
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) loginModal.style.display = 'none';
+            if (e.target === registerModal) registerModal.style.display = 'none';
+        });
+
+        // Form submissions
+        loginForm.addEventListener('submit', handleLogin);
+        registerForm.addEventListener('submit', handleRegister);
+        
+        // Trading functionality
+        launchBtn.addEventListener('click', handleLaunch);
+        orderType.addEventListener('change', togglePriceField);
+        buyBtn.addEventListener('click', () => placeTrade('buy'));
+        sellBtn.addEventListener('click', () => placeTrade('sell'));
+        
+        // Tool buttons
+        calculatorBtn.addEventListener('click', () => showNotification('Profit Calculator opened in new tab', 'success'));
+        analysisBtn.addEventListener('click', () => showNotification('Market Analysis opened in new tab', 'success'));
+        academyBtn.addEventListener('click', () => showNotification('Trading Academy opened in new tab', 'success'));
+        mobileBtn.addEventListener('click', () => showNotification('Mobile App download started', 'success'));
+    }
+
+    // Initialize the price chart
+    function initChart() {
+        const ctx = document.getElementById('priceChart').getContext('2d');
+        
+        // Generate sample data
+        const labels = [];
+        const data = [];
+        let currentValue = currentPrice;
+        
+        for (let i = 0; i < 50; i++) {
+            labels.push('');
+            // Add some random fluctuation
+            const change = (Math.random() - 0.5) * 0.01;
+            currentValue += change;
+            data.push(currentValue);
+        }
+        
+        chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'EUR/USD',
+                    data: data,
+                    borderColor: '#3b82f6',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    x: {
+                        display: false
+                    },
+                    y: {
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: '#94a3b8'
+                        }
+                    }
+                }
+            }
+        });
+        
+        // Update chart periodically to simulate live data
+        setInterval(updateChart, 2000);
+    }
+
+    // Update the chart with new data
+    function updateChart() {
+        if (chart) {
+            // Add new data point
+            const change = (Math.random() - 0.5) * 0.005;
+            currentPrice += change;
+            
+            // Update the chart data
+            chart.data.labels.push('');
+            chart.data.datasets[0].data.push(currentPrice);
+            
+            // Remove the first data point if we have too many
+            if (chart.data.labels.length > 50) {
+                chart.data.labels.shift();
+                chart.data.datasets[0].data.shift();
+            }
+            
+            chart.update('quiet');
+        }
+    }
+
+    // Initialize the market ticker
+    function initTicker() {
+        const tickerContent = document.getElementById('tickerContent');
+        const instruments = [
+            { symbol: 'EUR/USD', price: 1.0850, change: 0.0012 },
+            { symbol: 'GBP/USD', price: 1.2650, change: -0.0008 },
+            { symbol: 'USD/JPY', price: 150.25, change: 0.32 },
+            { symbol: 'Gold', price: 1985.50, change: 5.75 },
+            { symbol: 'Silver', price: 23.15, change: -0.25 },
+            { symbol: 'Crude Oil', price: 82.45, change: 1.25 },
+            { symbol: 'BTC/USD', price: 43250, change: 1250 },
+            { symbol: 'ETH/USD', price: 2350, change: -45 },
+            { symbol: 'Apple', price: 178.72, change: 2.34 },
+            { symbol: 'Tesla', price: 248.42, change: 8.76 }
+        ];
+        
+        // Create ticker items
+        instruments.forEach(instrument => {
+            const item = document.createElement('div');
+            item.className = 'ticker-item';
+            
+            const changeClass = instrument.change >= 0 ? 'positive' : 'negative';
+            const changeSign = instrument.change >= 0 ? '+' : '';
+            
+            item.innerHTML = `
+                <span class="ticker-symbol">${instrument.symbol}</span>
+                <span class="ticker-price">${instrument.price}</span>
+                <span class="${changeClass}">${changeSign}${instrument.change}</span>
+            `;
+            
+            tickerContent.appendChild(item);
+        });
+        
+        // Clone the content for seamless looping
+        const contentClone = tickerContent.cloneNode(true);
+        tickerContent.parentNode.appendChild(contentClone);
+    }
+
+    // Toggle price field based on order type
+    function togglePriceField() {
+        if (orderType.value === 'market') {
+            priceField.style.display = 'none';
+        } else {
+            priceField.style.display = 'block';
+        }
+    }
+
+    // Place a trade
+    function placeTrade(direction) {
+        const volume = parseFloat(volumeInput.value);
+        
+        if (isNaN(volume) || volume <= 0) {
+            showNotification('Please enter a valid volume', 'error');
+            return;
+        }
+        
+        // Calculate trade value (simplified)
+        const tradeValue = volume * 100000; // Standard lot size
+        const marginRequired = tradeValue * 0.01; // 1% margin
+        
+        if (marginRequired > equity) {
+            showNotification('Insufficient funds for this trade', 'error');
+            return;
+        }
+        
+        // Update account info
+        openPositions++;
+        equity -= marginRequired;
+        
+        updateAccountInfo();
+        
+        // Show success message
+        const action = direction === 'buy' ? 'BUY' : 'SELL';
+        showNotification(`${action} order placed for ${volume} lots of EUR/USD`, 'success');
+        
+        // Simulate trade execution
+        setTimeout(() => {
+            // Random P/L for demo purposes
+            const profitLoss = (Math.random() - 0.5) * 200;
+            equity += profitLoss + marginRequired;
+            openPositions--;
+            
+            updateAccountInfo();
+            
+            if (profitLoss >= 0) {
+                showNotification(`Trade closed with profit: $${profitLoss.toFixed(2)}`, 'success');
+            } else {
+                showNotification(`Trade closed with loss: $${Math.abs(profitLoss).toFixed(2)}`, 'error');
+            }
+        }, 3000);
+    }
+
+    // Update account information display
+    function updateAccountInfo() {
+        balanceElement.textContent = `$${balance.toFixed(2)}`;
+        equityElement.textContent = `$${equity.toFixed(2)}`;
+        openPositionsElement.textContent = openPositions;
+    }
+
+    // Handle login form submission
+    function handleLogin(e) {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+        
+        // Simple validation
+        if (email && password) {
+            showNotification('Login successful! Redirecting...', 'success');
+            setTimeout(() => {
+                loginModal.style.display = 'none';
+                loginForm.reset();
+            }, 1500);
+        } else {
+            showNotification('Please fill in all fields', 'error');
+        }
+    }
+
+    // Handle registration form submission
+    function handleRegister(e) {
+        e.preventDefault();
+        const name = document.getElementById('regName').value;
+        const email = document.getElementById('regEmail').value;
+        const phone = document.getElementById('regPhone').value;
+        const password = document.getElementById('regPassword').value;
+        
+        // Simple validation
+        if (name && email && phone && password) {
+            showNotification('Account created successfully!', 'success');
+            setTimeout(() => {
+                registerModal.style.display = 'none';
+                registerForm.reset();
+            }, 1500);
+        } else {
+            showNotification('Please fill in all fields', 'error');
+        }
+    }
+
+    // Handle launch button click
+    function handleLaunch() {
+        showNotification('Launching Web Trader Platform...', 'success');
+        // In a real application, this would redirect to the trading platform
+        setTimeout(() => {
+            // Simulate platform loading
+            showNotification('Web Trader is ready!', 'success');
+        }, 2000);
+    }
+
+    // Show notification
+    function showNotification(message, type) {
+        notification.textContent = message;
+        notification.className = `notification ${type}`;
+        notification.style.display = 'block';
+        
+        setTimeout(() => {
+            notification.style.display = 'none';
+        }, 3000);
+    }
+</script>
+
+</body>
+</html>
